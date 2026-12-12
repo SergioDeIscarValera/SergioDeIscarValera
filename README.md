@@ -1,118 +1,56 @@
-<img align="right" src="https://visitor-badge.laobi.icu/badge?page_id=sergiodeiscar.sergiodeiscar" />
-
-<br><br>
-
-<h1 align="center" style="display:flex;align-items:center;justify-content:center">
-    <img src="https://readme-typing-svg.herokuapp.com/?font=Righteous&size=35&center=true&vCenter=true&width=500&height=70&duration=4000&pause=1000&repeat=false&color=78c2ad&lines=Bienvenid@+👋;+Soy+Sergio+de+Iscar+Valera!;" />
-    <img src="https://github.githubassets.com/images/mona-loading-dark.gif" width="35px" height="35px"/>
-</h1>
-
-<br>
-
 <div align="center">
 
-🚀 **Full Stack Developer & AI Solutions Architect** especializado en automatización con IA y creación de SaaS
+<img src="assets/hero.svg" width="100%" alt="Sergio de Iscar. Full stack developer and AI engineer.">
 
-🎓 Graduado en **Desarrollo de Aplicaciones Multiplataforma** en el **IES Luis Vives** y titulado como **Especialista en Inteligencia Artificial** por **Rack Academy / Universidad Rey Juan Carlos**
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Sergio%20de%20Iscar%20Valera-c8102e?labelColor=111111&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sergio-de-iscar-valera/)
+[![Portfolio](https://img.shields.io/badge/portfolio-3D%20in%20the%20browser-f2c230?labelColor=111111)](https://sergiodeiscarvalera.github.io/Portfolio-SergioDeIscar/)
+[![Followers](https://img.shields.io/github/followers/SergioDeIscarValera?label=followers&color=f2c230&labelColor=111111)](https://github.com/SergioDeIscarValera?tab=followers)
 
-💡 Fundador de **SeshatAI**, **Ex Programador técnico** en **Ahyres**, **Ex Lead Developer** en **Autonomea**
-
-🤖 Apasionado por la **Inteligencia Artificial**, **automatización de procesos** y **desarrollo full-stack**
-
-💻 Desde 2017 sumergido en el mundo del desarrollo de software. Transformando ideas en soluciones escalables
+**[Projects](#projects)** · **[Experience](#experience)** · **[Stack](#stack)** · **[Numbers](#numbers)**
 
 </div>
-
-<div align="center">
-  <a href="https://www.linkedin.com/in/sergio-de-iscar-valera/" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" target="_blank" />
-  </a>
-  <a href="https://sergiodeiscarvalera.github.io/Portfolio-SergioDeIscar/" target="_blank">
-     <img src="https://img.shields.io/badge/Portfolio-FF5722?style=for-the-badge&logo=todoist&logoColor=white" target="_blank" />
-  </a>
-</div>
-
-<hr/>
-
-<h2 align="center" style="color:#6cc3d5;">🔧 Tech Stack 🔧</h2>
-<br/>
-<div align="center">
-    <img src="https://skills.syvixor.com/api/icons?perline=7&i=python,flutter,reactjs,fastapi,csharp,kotlin,cpp,spring,nodejs,supabase,firebase,mongodb,amazonwebservices,googlecloud,cloudflare,kubernetes,graphql,n8n,ollama,huggingface,threejs,figma,mqtt,stripe,unity,blender,solidity,adobepremierepro" />
-</div>
-
-<br>
-
-<div align="center">
-<h3>Áreas de Especialización</h3>
-
-**Backend:** FastAPI • Spring Boot • Node.js • GraphQL • MongoDB • PostgreSQL
-
-**Frontend:** React • Flutter • TypeScript • CesiumJS • Three.js
-
-**IA & Automatización:** OpenAI • N8N • Replicate • ElevenLabs • Ollama • Hugging Face
-
-**DevOps & Cloud:** Docker • Kubernetes • AWS • Google Cloud • Cloudflare
-
-**IoT & Robotics:** ROS2 • MQTT • DJI Cloud API
-
-</div>
-
-<hr>
-
-<div align="center">
-<h2 style="color:#ff7851;">🎯 Proyectos Destacados 🎯</h2>
-
-<div style="display:flex;align-items:center;justify-content:center;wight=100%">
-    <a href="https://www.linkedin.com/company/autonomea" style="margin-right:1rem"><img src="https://media.licdn.com/dms/image/v2/D4E0BAQGK3jkYPbx2Ew/company-logo_200_200/B4EZgykL2dGoAM-/0/1753195004241/autonomea_logo?e=1773878400&v=beta&t=AWna4sZyU-vaOQrdQmBqARXlZ1jG5rMZIa0AJsbzWTU" height="55"/></a>
-    <a href="https://www.linkedin.com/company/ahyres" style="margin-right:1rem"><img src="https://media.licdn.com/dms/image/v2/D4D0BAQG8BmkF2jbVOA/company-logo_100_100/company-logo_100_100/0/1736864942814/ahyres_logo?e=1773878400&v=beta&t=epU1P2-8FGBxg3dBAKgQnQ4WbGA4SyhEXlzlUMRb8zU" height="55"/></a>
-    <a href="https://www.linkedin.com/company/seshatai" style="margin-right:1rem"><img src="https://media.licdn.com/dms/image/v2/D4D0BAQF-94A_xLVgEA/company-logo_100_100/company-logo_100_100/0/1724146882401?e=1773878400&v=beta&t=T0gs8Tb-llmRe9KxrBWYT8PMXF0D1aoquWCer-f8dp4" height="55"/></a>
-    <a href="https://www.linkedin.com/posts/sergio-de-iscar-valera_todav%C3%ADa-desarrollas-mvps-picando-l%C3%ADnea-activity-7371271210237714434-qH0Q?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD5NgUYBYiQj0ypBILny8eOUoFFptVtuRDQ" style="margin-right:1rem"><img src="https://cdn.gamma.app/wkerzcgyoxy465y/a4da7d50aed14307ac04fe4a53233acc/original/MVP-Maker-heavy.jpg" height="55"/></a>
-    <a href="https://github.com/SergioDeIscarValera/VirtualOrigen" style="margin-right:1rem"><img src="https://i.postimg.cc/R08KdxzT/android-chrome-512x512.png" height="55"/></a>
-    <a href="https://sergiodeiscarvalera.github.io/Portfolio-SergioDeIscar/" style="margin-right:20px"><img src="https://i.postimg.cc/X7sFtKj6/iconmonstr-cv-3-240.png" height="55"/></a>
-</div>
-
-<br>
-
-<hr>
-
-<h2 style="color:#ff7851;">💼 Experiencia Profesional 💼</h2>
-
-**🤖 Autonomea** - *Lead Developer & AI Solutions Architect* (Abr 2025 - Oct 2025) <br>
-Arquitectura e implementación de soluciones de IA para automatización en el sector gastronómico <br>
-Stack: N8N + Railway + OpenAI + EvolutionApi + Supabase <br>
-[Link](https://www.linkedin.com/company/autonomea/posts/?feedView=all)
-
-**✈️ AHYRES** - *Programador Técnico* (Abr 2024 - May 2025) <br>
-Arquitectura completa de **Ahyres Under Control**: gestión de flotas de drones con mapas 3D interactivos <br>
-Stack: FastAPI + GraphQL + MongoDB + React + CesiumJS + ROS2 + DJI Cloud API <br>
-[Link](https://www.linkedin.com/company/ahyres/)
-
-**🎨 SeshatAI** - *Fundador* (Jun 2024 - Feb 2025) <br>
-Plataforma SaaS para automatización de contenido multimedia con IA <br>
-Stack: Flutter + FastAPI + N8N + Replicate + OpenAI + Runway + ElevenLabs + Flux <br>
-[Link](https://www.linkedin.com/company/seshatai)
 
 ---
 
-**🚀 MVP Maker** - *TFG Racks Academy* (Jul 2025) <br>
-SaaS para automatización de desarrollo de MVPs (20-30h → 4h) <br>
-Stack: OpenAI + Gemini + N8N + Railway + ElevenLabs + FastAPI + React + MongoDB + Docker <br>
-[Link](https://www.linkedin.com/posts/sergio-de-iscar-valera_todav%C3%ADa-desarrollas-mvps-picando-l%C3%ADnea-activity-7371271210237714434-qH0Q?utm_source=share&utm_medium=member_desktop&rcm=ACoAAD5NgUYBYiQj0ypBILny8eOUoFFptVtuRDQ)
+Full stack developer and AI engineer based in Madrid. Since April 2026 I am a delivery engineer at [Ringr.ai](https://ringr.ai), where voice AI agents handle calls, SMS, WhatsApp and email for companies.
 
-**🏠 Virtual Origen** - *TFG IES Luis Vives* (Jun 2024) <br>
-Aplicación diseñada para la obtimización del uso energetico en hogares descentralizados (abastecidos unicamente por placas solares) mediante el control de IOT <br>
-Stack: Flutter + C# + MQTT + Firebase <br>
-[Link](https://github.com/SergioDeIscarValera/VirtualOrigen)
+I have been building software since 2017. I designed the architecture of a drone fleet platform on 3D maps at Ahyres, founded SeshatAI, a SaaS that makes social media content with AI, and led AI automation for restaurants at Autonomea. On my own time I build AI agents and the tooling around them.
 
-</div>
+## Projects
 
-<div align="center">
-  <h2 style="color:#78c2ad;">🐍 Mis Contribuciones 🐍</h2>
+<p align="center">
+<a href="https://github.com/SergioDeIscarValera/mr-wolf"><img src="assets/projects/mr-wolf.svg" width="49%" alt="Mr. Wolf: a self-hosted control room for coding agents, driven from any browser."></a>
+<a href="https://github.com/SergioDeIscarValera/3ds-remote-controller"><img src="assets/projects/rc3ds.svg" width="49%" alt="rc3ds: deploy, observe and test Nintendo 3DS homebrew on a real console, from a terminal or an AI agent."></a>
+<a href="https://www.linkedin.com/posts/sergio-de-iscar-valera_todav%C3%ADa-desarrollas-mvps-picando-l%C3%ADnea-activity-7371271210237714434-qH0Q"><img src="assets/projects/mvp-maker.svg" width="49%" alt="MVP Maker: a SaaS that builds a minimum viable product in about 4 hours instead of 20 to 30."></a>
+<a href="https://github.com/SergioDeIscarValera/Texture-Generator"><img src="assets/projects/texture-generator.svg" width="49%" alt="Texture Generator: a Blender add-on that paints a model from its UV map with AI image models."></a>
+</p>
 
-  <img alt="una serpiente comiéndose mis commits" src="https://raw.githubusercontent.com/sergiodeiscarvalera/sergiodeiscarvalera/output/github-contribution-grid-snake.svg" />
-  
-  <br>
+## Experience
 
-</div>
+<p align="center">
+<a href="https://ringr.ai"><img src="assets/career/ringr.svg" width="49%" alt="Ringr.ai: voice AI agents that handle phone calls for companies. Delivery engineer, April 2026 to now."></a>
+<a href="https://www.linkedin.com/company/autonomea"><img src="assets/career/autonomea.svg" width="49%" alt="Autonomea: AI automation for the restaurant trade. Lead developer and AI solutions architect, April to October 2025."></a>
+<a href="https://www.linkedin.com/in/sergio-de-iscar-valera/"><img src="assets/career/racks-academy.svg" width="49%" alt="Racks Academy and Universidad Rey Juan Carlos: specialist in artificial intelligence, 2024 to 2025."></a>
+<a href="https://ahyres.com"><img src="assets/career/ahyres.svg" width="49%" alt="Ahyres: drone fleet management on interactive 3D maps. Technical programmer, April 2024 to May 2025."></a>
+<a href="https://www.linkedin.com/company/seshatai"><img src="assets/career/seshatai.svg" width="49%" alt="SeshatAI: a SaaS that makes multimedia content with AI. Founder, June 2024 to February 2025."></a>
+<a href="https://github.com/SergioDeIscarValera/VirtualOrigen"><img src="assets/career/ies-luis-vives.svg" width="49%" alt="IES Luis Vives: vocational degrees in systems and networks, and in multiplatform application development, 2020 to 2024. Final project Virtual Origen."></a>
+</p>
 
-<hr/>
+## Stack
+
+<img src="assets/kit.svg" width="100%" alt="Agents and AI: Claude Code, MCP, OpenAI, Gemini, n8n, Ollama, Hugging Face, Replicate, ElevenLabs. Backend: Python, FastAPI, Node.js, GraphQL, Spring Boot, MongoDB, PostgreSQL, Supabase. Front and mobile: TypeScript, React, Three.js, CesiumJS, Flutter, Kotlin, Compose, Firebase. Cloud and ops: Docker, Kubernetes, AWS, Google Cloud, Cloudflare, Railway, GitHub Actions. Hardware and 3D: C17, ROS 2, MQTT, DJI Cloud API, ESP8266, Nintendo 3DS, Unity, Blender.">
+
+## Numbers
+
+<img src="https://raw.githubusercontent.com/SergioDeIscarValera/SergioDeIscarValera/output/skyline.svg" width="100%" alt="The last twelve months of contributions as a 3D skyline, with streaks, best day, releases and stars.">
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/SergioDeIscarValera/SergioDeIscarValera/output/clock.svg" width="49%" alt="Commits by hour of the day and day of the week, as a radar.">
+<img src="https://raw.githubusercontent.com/SergioDeIscarValera/SergioDeIscarValera/output/orbit.svg" width="49%" alt="Languages by bytes of code, as planets orbiting the total.">
+</p>
+
+<p align="center"><sub>Redrawn twice a day from the GitHub API by <a href=".github/workflows/main.yml">a workflow</a>. The cards above are SVG, drawn by <a href="tools/build_art.py">a script</a>.</sub></p>
+
+---
+
+<div align="center"><b><i>In codice speramus.</i></b></div>
