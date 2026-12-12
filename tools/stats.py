@@ -24,6 +24,7 @@ import math
 import os
 import random
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -570,12 +571,22 @@ def draw_orbit(s: dict) -> str:
 def main() -> None:
     outdir = Path(sys.argv[1] if len(sys.argv) > 1 else "dist")
     login = sys.argv[2] if len(sys.argv) > 2 else os.environ.get("GITHUB_REPOSITORY_OWNER", "SergioDeIscarValera")
-    private_token = os.environ.get("PROFILE_TOKEN")
-    token = private_token or os.environ.get("GITHUB_TOKEN")
+    private_token = os.environ.get("PROFILE_TOKEN", "").strip() or None
+    public_token = os.environ.get("GITHUB_TOKEN", "").strip() or None
+    token = private_token or public_token
     if not token:
         raise SystemExit("Set GITHUB_TOKEN, or PROFILE_TOKEN to count private repositories too.")
 
-    user = graphql(token, USER_QUERY, {"login": login})["user"]
+    try:
+        user = graphql(token, USER_QUERY, {"login": login})["user"]
+    except urllib.error.HTTPError as err:
+        # A revoked or expired PROFILE_TOKEN should cost the private repos, not the charts.
+        if err.code != 401 or not private_token or not public_token:
+            raise
+        print("::warning::PROFILE_TOKEN was refused (401). Drawing public repositories only; "
+              "renew the token and set the secret again.")
+        private_token, token = None, public_token
+        user = graphql(token, USER_QUERY, {"login": login})["user"]
     repos = fetch_repos(token, login, private=bool(private_token))
     times = fetch_commit_times(token, login, user["id"], repos)
     stats = summarise(user, repos, times)
