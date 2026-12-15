@@ -29,6 +29,7 @@ from brand import (
     esc,
     mono_width,
     slab_title,
+    embed_fonts,
     svg_open,
 )
 
@@ -744,6 +745,7 @@ def kit() -> str:
 
 def write(path: Path, svg: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    svg = embed_fonts(svg)
     path.write_text(svg, encoding="utf-8")
     print(f"{path.relative_to(ROOT)}  {len(svg) / 1024:.0f} KiB")
 
