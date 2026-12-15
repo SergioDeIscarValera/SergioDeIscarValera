@@ -42,7 +42,7 @@ from brand import (
     card_edge,
     esc,
     slab_title,
-    embed_fonts,
+    finish,
     svg_open,
 )
 
@@ -273,10 +273,9 @@ def draw_skyline(s: dict, today: dt.date) -> str:
 .foot{{font:500 13px Mono,ui-monospace,monospace;fill:{MUTED};letter-spacing:2px}}
 .tile{{animation:rise .5s ease-out both}}
 .t{{transform-box:fill-box;transform-origin:center bottom;animation:up .9s cubic-bezier(.2,.9,.3,1.15) both}}
-#today{{animation:pulse 1.6s ease-in-out infinite}}
 @keyframes rise{{from{{opacity:0;transform:translateY(8px)}}}}
 @keyframes up{{from{{transform:scaleY(0)}}}}
-@keyframes pulse{{50%{{opacity:.15}}}}"""
+"""
     best_date, best_count = s["best_day"]
     tiles = [
         (f"{s['contributions']:,}", "", "CONTRIBUTIONS"),
@@ -402,7 +401,7 @@ def draw_clock(s: dict) -> str:
 .label{{font:600 11px Mono,ui-monospace,monospace;fill:{MUTED};letter-spacing:2px}}
 #sweep{{transform-box:view-box;transform-origin:{cx}px {cy}px;animation:spin 6s linear infinite}}
 .dot{{transform-box:fill-box;transform-origin:center;animation:pop .5s ease-out both}}
-.hot{{animation:pop .5s ease-out both,glow 2.4s ease-in-out infinite}}
+#hot{{animation:glow 2.4s ease-in-out infinite}}
 .twinkle{{animation:tw 4s ease-in-out infinite}}
 #core{{animation:glow 1.6s ease-in-out infinite}}
 @keyframes spin{{to{{transform:rotate(360deg)}}}}
@@ -455,6 +454,7 @@ def draw_clock(s: dict) -> str:
     out += f'<line x1="{cx}" y1="{cy}" x2="{cx}" y2="{cy - outer}" stroke="{GOLD}" stroke-width="2" opacity=".8"/>'
     out += "</g>\n"
 
+    hot_dots = []  # drawn last, in one group that glows: one animation, not one per dot
     for d in range(7):
         for hr in range(24):
             c = grid[d][hr]
@@ -465,13 +465,15 @@ def draw_clock(s: dict) -> str:
                 continue
             r = 1.8 + 7.4 * math.sqrt(c / peak)
             colour = RED_BRIGHT if (d, hr) in hot else mix(GOLD_DIM, GOLD, math.sqrt(c / peak))
-            cls = "dot hot" if (d, hr) in hot else "dot"
             delay = 0.1 + hr * 0.03 + d * 0.02
+            dot = (f'<circle class="dot" style="animation-delay:{delay:.2f}s" cx="{x:.1f}" cy="{y:.1f}" '
+                   f'r="{r:.1f}" fill="{colour}"/>')
             if (d, hr) in hot:
                 out += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r + 6:.1f}" fill="{RED_BRIGHT}" opacity=".18"/>'
-            out += (f'<circle class="{cls}" style="animation-delay:{delay:.2f}s" cx="{x:.1f}" cy="{y:.1f}" '
-                    f'r="{r:.1f}" fill="{colour}"/>')
-    out += "\n"
+                hot_dots.append(dot)
+            else:
+                out += dot
+    out += f'<g id="hot">{"".join(hot_dots)}</g>\n'
     # Weekday initials on the midnight spoke, between the 23h and the 00h dots.
     a = math.radians(-90)
     for d, r in enumerate(rings):
@@ -499,6 +501,20 @@ def draw_clock(s: dict) -> str:
 
 # 3. The orbit.
 
+def _lerp_quarters(t: float, values: tuple[float, ...]) -> float:
+    """Piecewise linear through values at t = 0, .25, .5, .75 and 1."""
+    k = min(int(t * 4), 3)
+    f = t * 4 - k
+    return values[k] + (values[k + 1] - values[k]) * f
+
+
+def _lerp_steps(t: float, points: tuple[tuple[float, float], ...]) -> float:
+    for (t0, v0), (t1, v1) in zip(points, points[1:]):
+        if t <= t1:
+            return v0 + (v1 - v0) * ((t - t0) / (t1 - t0) if t1 > t0 else 0)
+    return points[-1][1]
+
+
 def draw_orbit(s: dict) -> str:
     w, h = 640, 640
     cx, cy = 320, 380
@@ -512,11 +528,7 @@ def draw_orbit(s: dict) -> str:
 .pct{{font:600 12px Mono,ui-monospace,monospace;fill:{MUTED}}}
 .twinkle{{animation:tw 4s ease-in-out infinite}}
 #corona{{transform-box:fill-box;transform-origin:center;animation:breathe 5s ease-in-out infinite}}
-.orb,.depth,[class*="lbl"]{{transform-origin:0 0;animation-timing-function:linear;animation-iteration-count:infinite}}
-.orb{{animation-name:orb}}.rev{{animation-name:rev}}.depth{{animation-name:depth}}
-@keyframes orb{{to{{transform:rotate(360deg)}}}}
-@keyframes rev{{to{{transform:rotate(-360deg)}}}}
-@keyframes depth{{0%,50%,100%{{transform:none;opacity:1}}25%{{transform:scale(1.18);opacity:1}}75%{{transform:scale(.72);opacity:.45}}}}
+.planet{{transform-origin:0 0;animation-timing-function:linear;animation-iteration-count:infinite}}
 @keyframes tw{{50%{{opacity:.05}}}}
 @keyframes breathe{{50%{{transform:scale(1.08);opacity:.7}}}}"""
     out = svg_open(
@@ -546,31 +558,39 @@ def draw_orbit(s: dict) -> str:
                 f'stroke="{EDGE}" stroke-width="1.5"/>')
     out += "\n"
 
-    # The planets ride CSS transforms, not SMIL: SMIL moves attributes and costs a layout per frame.
-    # A circle orbit squashed by `tilt` is the ellipse; the inner counter-rotation and the inverse
-    # squash keep each planet round and upright.
+    # Each planet is two animations: its body and its label, each one keyframe list that walks the
+    # ellipse. A running animation repaints the whole chart every frame, so fewer is lighter; and the
+    # label never scales, since text redrawn at a new size each frame is what costs most.
     periods = [26, 34, 43, 52, 61, 70]
+    stops = sorted({k / 32 for k in range(33)} | {.12, .38})
+    keyframes = []
     for i, ((name, share), r) in enumerate(zip(langs, radii)):
         pr = 6 + 22 * math.sqrt(share)
         colour = SWATCHES[i % len(SWATCHES)]
         period = periods[i % len(periods)]
         phase = (i * 0.37 + (0.5 if i % 2 else 0)) % 1.0
         above, below = -pr * 1.18 - 9, pr * 1.18 + 19
+        body, label = [], []
+        for t in stops:
+            a = 2 * math.pi * t
+            x, y = cx + r * math.cos(a), cy + r * tilt * math.sin(a)
+            # Nearer (bottom of the orbit) is bigger and brighter: 1, 1.18, 1, .72 at the quarters.
+            scale = _lerp_quarters(t, (1, 1.18, 1, .72, 1))
+            fade = _lerp_quarters(t, (1, 1, 1, .45, 1))
+            # The label slips below the planet while it passes in front of the sun.
+            dy = above + (below - above) * _lerp_steps(t, ((0, 0), (.12, 1), (.38, 1), (.5, 0), (1, 0)))
+            pct = f"{t * 100:.2f}".rstrip("0").rstrip(".") + "%"
+            body.append(f"{pct}{{transform:translate({x:.1f}px,{y:.1f}px) scale({scale:.3f});opacity:{fade:.2f}}}")
+            label.append(f"{pct}{{transform:translate({x:.1f}px,{y + dy:.1f}px);opacity:{fade:.2f}}}")
+        keyframes.append(f"@keyframes p{i}{{{''.join(body)}}}@keyframes l{i}{{{''.join(label)}}}")
         timing = f"animation-duration:{period}s;animation-delay:-{phase * period:.1f}s"
-        out += (f'<g transform="translate({cx} {cy}) scale(1 {tilt})"><g class="orb" style="{timing}">'
-                f'<g transform="translate({r} 0)"><g class="orb rev" style="{timing}">'
-                f'<g transform="scale(1 {1 / tilt:.4f})"><g class="depth" style="{timing}">')
+        out += f'<g class="planet" style="animation-name:p{i};{timing}">'
         out += f'<circle r="{pr + 5:.1f}" fill="{colour}" opacity=".14"/>'
         out += f'<circle r="{pr:.1f}" fill="{colour}"/>'
         out += f'<circle cx="{-pr * .3:.1f}" cy="{-pr * .3:.1f}" r="{pr * .35:.1f}" fill="#fff" opacity=".18"/></g>'
-        # The label rides above the planet, and slips below it while it passes in front of the sun.
-        # It stays out of the scaled group: text redrawn at a new scale every frame is what costs most.
-        out += (f'<text class="name lbl{i}" style="{timing}" y="{above:.1f}" text-anchor="middle">'
-                f'{esc(name)} <tspan class="pct">{share:.0%}</tspan></text>')
-        out += "</g></g></g></g></g>\n"
-        out = out.replace("</style>", f"@keyframes lbl{i}{{0%,50%,100%{{transform:none;opacity:1}}"
-                                      f"12%,38%{{transform:translateY({below - above:.1f}px)}}75%{{opacity:.45}}}}\n"
-                                      f".lbl{i}{{animation-name:lbl{i}}}\n</style>", 1)
+        out += (f'<text class="name planet" style="animation-name:l{i};{timing}" text-anchor="middle">'
+                f'{esc(name)} <tspan class="pct">{share:.0%}</tspan></text>\n')
+    out = out.replace("</style>", "\n".join(keyframes) + "\n</style>", 1)
     return out + card_edge(w, h)
 
 
@@ -601,7 +621,7 @@ def main() -> None:
     today = dt.date.today()
     for name, svg in (("skyline", draw_skyline(stats, today)), ("clock", draw_clock(stats)), ("orbit", draw_orbit(stats))):
         path = outdir / f"{name}.svg"
-        svg = embed_fonts(svg)
+        svg = finish(svg)
         path.write_text(svg, encoding="utf-8")
         print(f"wrote {path}  {len(svg) / 1024:.0f} KiB")
     print(json.dumps({
