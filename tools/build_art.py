@@ -308,27 +308,31 @@ def scene_mvp():
 @keyframes n5{0%,72%{opacity:0}74%,92%{opacity:1}100%{opacity:0}}
 @keyframes spin{to{transform:rotate(360deg)}}"""
     s = []
+    nodes: dict[int, str] = {}
     s.append(f'<path d="M56 54H536" stroke="{EDGE}" stroke-width="4"/>')
     s.append(f'<path class="trail" d="M56 54H536" stroke="{GOLD}" stroke-width="4"/>')
     for i in range(6):
         x = 56 + i * 96
         s.append(f'<circle cx="{x}" cy="54" r="18" fill="{BG}" stroke="{EDGE}" stroke-width="3"/>')
-        s.append(f'<g class="n{i}"><circle cx="{x}" cy="54" r="18" fill="{GOLD}"/>'
-                 f'<circle cx="{x}" cy="54" r="6" fill="{BG}"/></g>')
+        lit = f'<circle cx="{x}" cy="54" r="18" fill="{GOLD}"/><circle cx="{x}" cy="54" r="6" fill="{BG}"/>'
+        if i == 0:
+            s.append(f'<g class="n0">{lit}</g>')
+        else:
+            nodes[i] = lit
     s.append(f'<rect x="112" y="98" width="356" height="148" rx="10" fill="{BG}" stroke="{MUTED}" stroke-width="2.5"/>')
     s.append(f'<circle cx="128" cy="112" r="4" fill="{RED}"/><circle cx="142" cy="112" r="4" fill="{GOLD_DIM}"/><circle cx="156" cy="112" r="4" fill="{EDGE}"/>')
     s.append(f'<path d="M112 124H468" stroke="{EDGE}" stroke-width="2"/>')
-    s.append(f'<rect class="p1" x="126" y="134" width="328" height="12" rx="4" fill="{EDGE}"/>')
-    s.append(f'<rect class="p2" x="126" y="154" width="200" height="44" rx="6" fill="{GOLD}"/>')
-    s.append(f'<rect class="p3" x="336" y="154" width="118" height="44" rx="6" fill="{EDGE}"/>')
-    s.append(f'<g class="p4"><rect x="126" y="206" width="102" height="28" rx="6" fill="{PANEL}" stroke="{EDGE}" stroke-width="2"/>'
+    s.append(f'<g class="p1">{nodes[1]}<rect x="126" y="134" width="328" height="12" rx="4" fill="{EDGE}"/></g>')
+    s.append(f'<g class="p2">{nodes[2]}<rect x="126" y="154" width="200" height="44" rx="6" fill="{GOLD}"/></g>')
+    s.append(f'<g class="p3">{nodes[3]}<rect x="336" y="154" width="118" height="44" rx="6" fill="{EDGE}"/></g>')
+    s.append(f'<g class="p4">{nodes[4]}<rect x="126" y="206" width="102" height="28" rx="6" fill="{PANEL}" stroke="{EDGE}" stroke-width="2"/>'
              f'<rect x="239" y="206" width="102" height="28" rx="6" fill="{PANEL}" stroke="{EDGE}" stroke-width="2"/>'
              f'<rect x="352" y="206" width="102" height="28" rx="6" fill="{PANEL}" stroke="{EDGE}" stroke-width="2"/></g>')
-    s.append(f'<rect class="p5" x="138" y="180" width="54" height="10" rx="4" fill="{RED}"/>')
+    p5 = f'{nodes[5]}<rect x="138" y="180" width="54" height="10" rx="4" fill="{RED}"/>'
     s.append(f'<circle cx="520" cy="190" r="30" fill="{BG}" stroke="{CREAM}" stroke-width="3"/>')
     s.append(f'<path class="hand" d="M520 190V168" stroke="{GOLD}" stroke-width="3.4" stroke-linecap="round"/>')
     s.append(f'<circle cx="520" cy="190" r="3" fill="{GOLD}"/>')
-    s.append(f'<path class="done" d="M500 236l6 6 12-12" fill="none" stroke="{GOLD}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>')
+    s.append(f'<g class="p5">{p5}<path d="M500 236l6 6 12-12" fill="none" stroke="{GOLD}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>')
     return css, "".join(s)
 
 
@@ -350,13 +354,16 @@ def scene_texture():
     s = ['<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
          f'<rect width="3" height="8" fill="{BG}" opacity=".25"/></pattern></defs>']
     cells = [(1, 0), (0, 1), (1, 1), (2, 1), (3, 1), (1, 2)]
+    island: dict[int, str] = {}
     colours = [GOLD, RED, GOLD_DIM, AMBER, CREAM, GOLD]
     size, ox, oy = 48, 30, 58
     for i, (c, r) in enumerate(cells):
         x, y = ox + c * size, oy + r * size
         s.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" fill="{BG}" stroke="{EDGE}" stroke-width="2"/>')
-        s.append(f'<g class="f f{i}"><rect x="{x + 2}" y="{y + 2}" width="{size - 4}" height="{size - 4}" fill="{colours[i]}"/>'
-                 f'<rect x="{x + 2}" y="{y + 2}" width="{size - 4}" height="{size - 4}" fill="url(#hatch)"/></g>')
+        island[i] = (f'<rect x="{x + 2}" y="{y + 2}" width="{size - 4}" height="{size - 4}" fill="{colours[i]}"/>'
+                     f'<rect x="{x + 2}" y="{y + 2}" width="{size - 4}" height="{size - 4}" fill="url(#hatch)"/>')
+        if i in (1, 3):
+            s.append(f'<g class="f f{i}">{island[i]}</g>')
     s.append(f'<path class="flow" d="M238 130H318" stroke="{GOLD}" stroke-width="4" stroke-dasharray="8 8"/>')
     s.append(f'<path d="M318 118l14 12-14 12z" fill="{GOLD}"/>')
     cx, top = 450, 40
@@ -367,10 +374,10 @@ def scene_texture():
     }
     for d in faces.values():
         s.append(f'<path d="{d}" fill="{PANEL}" stroke="{EDGE}" stroke-width="2"/>')
-    s.append(f'<path class="f f0" d="{faces["top"]}" fill="{GOLD}"/>')
-    s.append(f'<path class="f f2" d="{faces["left"]}" fill="{RED}"/>')
-    s.append(f'<path class="f f4" d="{faces["right"]}" fill="{GOLD_DIM}"/>')
-    s.append(f'<g class="f f5"><path d="{faces["left"]}" fill="url(#hatch)"/><path d="{faces["right"]}" fill="url(#hatch)"/></g>')
+    s.append(f'<g class="f f0">{island[0]}<path d="{faces["top"]}" fill="{GOLD}"/></g>')
+    s.append(f'<g class="f f2">{island[2]}<path d="{faces["left"]}" fill="{RED}"/></g>')
+    s.append(f'<g class="f f4">{island[4]}<path d="{faces["right"]}" fill="{GOLD_DIM}"/></g>')
+    s.append(f'<g class="f f5">{island[5]}<path d="{faces["left"]}" fill="url(#hatch)"/><path d="{faces["right"]}" fill="url(#hatch)"/></g>')
     s.append(f'<path d="M{cx} {top + 92}V{top + 192}M{cx - 84} {top + 46}L{cx} {top + 92}L{cx + 84} {top + 46}" stroke="{BG}" stroke-width="2.4" fill="none"/>')
     s.append(f'<path class="tw" d="M550 22c.8 6.6 3.4 9.2 10 10-6.6.8-9.2 3.4-10 10-.8-6.6-3.4-9.2-10-10 6.6-.8 9.2-3.4 10-10z" fill="{GOLD}"/>')
     return css, "".join(s)
@@ -389,11 +396,17 @@ def scene_ringr():
 @keyframes dot{0%,100%{opacity:.2}50%{opacity:1}}"""
     s = [f'<circle cx="78" cy="130" r="50" fill="{BG}" stroke="{EDGE}" stroke-width="3"/>',
          f'<g transform="translate(50 102) scale(1.75)">{MARKS["phone"]}</g>']
+    # Six phases, one animation each: a running animation repaints the whole card every frame.
+    # Every bar is centred on y=130, so a group scales them about the same line one bar did.
+    phases: list[list[str]] = [[] for _ in range(6)]
     for i in range(30):
         x = 150 + i * 9
         hgt = rnd.randint(18, 110)
         colour = RED if 12 <= i <= 15 else GOLD
-        s.append(f'<rect class="bar" style="animation-delay:-{rnd.random():.2f}s" x="{x}" y="{130 - hgt / 2}" width="5" height="{hgt}" rx="2.5" fill="{colour}"/>')
+        phases[(i * 4 + rnd.randint(0, 1)) % 6].append(
+            f'<rect x="{x}" y="{130 - hgt / 2}" width="5" height="{hgt}" rx="2.5" fill="{colour}"/>')
+    for k, bars in enumerate(phases):
+        s.append(f'<g class="bar" style="animation-delay:-{k * 1.1 / 6:.2f}s">{"".join(bars)}</g>')
     s.append(f'<circle class="ring" cx="510" cy="130" r="26" fill="none" stroke="{GOLD}" stroke-width="3"/>')
     s.append(f'<circle class="ring ring2" cx="510" cy="130" r="26" fill="none" stroke="{GOLD}" stroke-width="3"/>')
     s.append(f'<g transform="translate(486 106) scale(1.5)">{MARKS["bot"]}</g>')
@@ -413,17 +426,17 @@ def scene_autonomea():
 @keyframes b3{0%,46%{opacity:0}50%,90%{opacity:1}96%,100%{opacity:0}}
 @keyframes b4{0%,66%{opacity:0}70%,90%{opacity:1}96%,100%{opacity:0}}"""
     s = [f'<rect x="34" y="34" width="96" height="192" rx="16" fill="{BG}" stroke="{MUTED}" stroke-width="3"/>',
-         f'<rect class="b b1" x="64" y="58" width="56" height="20" rx="8" fill="#3fbf6e"/>',
-         f'<rect class="b b2" x="44" y="90" width="66" height="34" rx="8" fill="{EDGE}"/>',
-         f'<rect class="b b3" x="58" y="136" width="62" height="20" rx="8" fill="#3fbf6e"/>',
          f'<path d="M150 130H416" stroke="{EDGE}" stroke-width="3"/>']
+    bubbles = {1: f'<rect x="64" y="58" width="56" height="20" rx="8" fill="#3fbf6e"/>',
+               2: f'<rect x="44" y="90" width="66" height="34" rx="8" fill="{EDGE}"/>',
+               3: f'<rect x="58" y="136" width="62" height="20" rx="8" fill="#3fbf6e"/>'}
     shapes = ['<circle cx="0" cy="0" r="9" fill="{c}"/>', '<path d="M0-11 11 0 0 11-11 0z" fill="{c}"/>',
               '<rect x="-9" y="-9" width="18" height="18" rx="3" fill="{c}"/>', '<path d="M0-10 10 9H-10z" fill="{c}"/>']
     for i in range(4):
         x = 180 + i * 72
         s.append(f'<rect x="{x - 24}" y="106" width="48" height="48" rx="10" fill="{BG}" stroke="{EDGE}" stroke-width="2.5"/>')
         s.append(f'<g transform="translate({x} 130)">{shapes[i].format(c=EDGE)}</g>')
-        s.append(f'<g class="n{i + 1}" transform="translate({x} 130)"><rect x="-24" y="-24" width="48" height="48" rx="10" fill="none" stroke="{GOLD}" stroke-width="2.5"/>{shapes[i].format(c=GOLD)}</g>')
+        s.append(f'<g class="n{i + 1}">{bubbles.get(i + 1, "")}<g transform="translate({x} 130)"><rect x="-24" y="-24" width="48" height="48" rx="10" fill="none" stroke="{GOLD}" stroke-width="2.5"/>{shapes[i].format(c=GOLD)}</g></g>')
     s.append(f'<circle r="5" fill="{GOLD}"><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.08;.7;1" calcMode="linear" path="M134 130H436"/></circle>')
     s.append(f'<circle cx="508" cy="130" r="48" fill="{BG}" stroke="{CREAM}" stroke-width="3"/>')
     s.append(f'<circle cx="508" cy="130" r="30" fill="none" stroke="{EDGE}" stroke-width="3"/>')
@@ -456,10 +469,12 @@ def scene_racks():
         s.append(f'<path d="{d}" stroke="{EDGE}" stroke-width="1.6"/>')
         s.append(f'<path class="e{li + 1}" d="{d}" stroke="{GOLD}" stroke-width="1.6" opacity="0"/>')
     for li, layer in enumerate(pos):
+        lit = []
         for k, (x, y) in enumerate(layer):
             s.append(f'<circle cx="{x}" cy="{y:.0f}" r="12" fill="{BG}" stroke="{EDGE}" stroke-width="3"/>')
             hot = RED if (li == 3 and k == 1) else GOLD
-            s.append(f'<circle class="v{li}" cx="{x}" cy="{y:.0f}" r="12" fill="{hot}" opacity="0"/>')
+            lit.append(f'<circle cx="{x}" cy="{y:.0f}" r="12" fill="{hot}"/>')
+        s.append(f'<g class="v{li}" opacity="0">{"".join(lit)}</g>')
     return css, "".join(s)
 
 
@@ -492,10 +507,12 @@ def scene_ahyres():
     wps = [(3, 2), (7, 2), (7, 6), (3, 6)]
     air = [iso(i, j, height(i, j) + 46) for i, j in wps]
     route = "M" + "L".join(f"{x:.1f} {y:.1f}" for x, y in air) + "Z"
+    marks = []
     for (i, j), (ax, ay) in zip(wps, air):
         gx, gy = iso(i, j, height(i, j))
         s.append(f'<path d="M{gx:.1f} {gy:.1f}V{ay:.1f}" stroke="{MUTED}" stroke-width="1.2" stroke-dasharray="2 3"/>')
-        s.append(f'<circle class="wp" cx="{gx:.1f}" cy="{gy:.1f}" r="5" fill="{RED}"/>')
+        marks.append(f'<circle cx="{gx:.1f}" cy="{gy:.1f}" r="5" fill="{RED}"/>')
+    s.append(f'<g class="wp">{"".join(marks)}</g>')
     s.append(f'<path class="route" d="{route}" fill="none" stroke="{GOLD}" stroke-width="2.4" stroke-dasharray="8 6"/>')
     drone = (f'<g><path d="M-14-8 14 8M14-8-14 8" stroke="{GOLD_DIM}" stroke-width="3"/>'
              f'<rect x="-8" y="-6" width="16" height="12" rx="3" fill="{GOLD}"/><circle r="2.2" fill="{RED}"/>'
