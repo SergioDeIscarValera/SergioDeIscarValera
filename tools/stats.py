@@ -42,7 +42,7 @@ from brand import (
     card_edge,
     esc,
     slab_title,
-    embed_fonts,
+    finish,
     svg_open,
 )
 
@@ -621,7 +621,7 @@ def main() -> None:
     today = dt.date.today()
     for name, svg in (("skyline", draw_skyline(stats, today)), ("clock", draw_clock(stats)), ("orbit", draw_orbit(stats))):
         path = outdir / f"{name}.svg"
-        svg = embed_fonts(svg)
+        svg = finish(svg)
         path.write_text(svg, encoding="utf-8")
         print(f"wrote {path}  {len(svg) / 1024:.0f} KiB")
     print(json.dumps({

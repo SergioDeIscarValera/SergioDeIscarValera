@@ -29,7 +29,7 @@ from brand import (
     esc,
     mono_width,
     slab_title,
-    embed_fonts,
+    finish,
     svg_open,
 )
 
@@ -117,6 +117,26 @@ MARKS = {
         f'<path fill="{RED}" d="M14.4 17.4h3.2v4.6h-3.2z"/>'
     ),
 }
+
+
+def glide(name: str, points: list[tuple[float, float]], dur: float, delay: float = 0.0,
+          at: list[float] | None = None) -> tuple[str, str]:
+    """A dot that travels through points, as CSS: SMIL's animateMotion costs a layout each frame.
+
+    Returns the keyframes and the style for the element. `at` gives the share of the loop at which
+    each point is reached; by default the dot keeps one speed, as animateMotion does. The delay is
+    a phase: the loop is already running when the image opens, with no dot parked at the origin.
+    """
+    if at is None:
+        legs = [math.dist(a, b) for a, b in zip(points, points[1:])]
+        total = sum(legs) or 1
+        at, run = [0.0], 0.0
+        for leg in legs:
+            run += leg
+            at.append(run / total)
+    frames = "".join(f"{t * 100:.2f}%{{transform:translate({x:.1f}px,{y:.1f}px)}}" for t, (x, y) in zip(at, points))
+    style = f"animation:{name} {dur}s linear infinite;animation-delay:-{delay % dur:.2f}s"
+    return f"\n@keyframes {name}{{{frames}}}", style
 
 
 def mark(name: str, x: float, y: float, scale: float, attrs: str = "") -> str:
@@ -217,8 +237,12 @@ def scene_wolf():
     s.append(f'<g class="b b4"><rect x="56" y="166" width="84" height="52" rx="8" fill="{EDGE}"/>'
              f'<path d="M66 192l8 8 14-16" fill="none" stroke="{GOLD}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>')
     s.append(f'<path d="M160 130H244" stroke="{EDGE}" stroke-width="3" stroke-dasharray="6 6"/>')
-    s.append(f'<circle r="5" fill="{GOLD}"><animateMotion dur="1.6s" repeatCount="indefinite" path="M160 124H244"/></circle>')
-    s.append(f'<circle r="5" fill="{RED_BRIGHT}"><animateMotion dur="1.6s" begin=".8s" repeatCount="indefinite" path="M244 136H160"/></circle>')
+    kf, up = glide("up", [(160, 124), (244, 124)], 1.6)
+    css += kf
+    kf, down = glide("down", [(244, 136), (160, 136)], 1.6, delay=.8)
+    css += kf
+    s.append(f'<circle r="5" fill="{GOLD}" style="{up}"/>')
+    s.append(f'<circle r="5" fill="{RED_BRIGHT}" style="{down}"/>')
     s.append(f'<rect x="252" y="26" width="306" height="208" rx="12" fill="{BG}" stroke="{EDGE}" stroke-width="2"/>')
     for i in range(4):
         y = 42 + i * 40
@@ -272,7 +296,9 @@ def scene_3ds():
     s.append(f'<path class="w1" d="M262 120a10 10 0 0 1 0 20" fill="none" stroke="{GOLD}" stroke-width="4" stroke-linecap="round"/>')
     s.append(f'<path class="w2" d="M266 108a22 22 0 0 1 0 44" fill="none" stroke="{GOLD}" stroke-width="4" stroke-linecap="round"/>')
     s.append(f'<path class="w3" d="M270 96a34 34 0 0 1 0 68" fill="none" stroke="{GOLD}" stroke-width="4" stroke-linecap="round"/>')
-    s.append(f'<circle r="4" fill="{RED_BRIGHT}"><animateMotion dur="1.2s" repeatCount="indefinite" path="M300 130H350"/></circle>')
+    kf, beam = glide("beam", [(300, 130), (350, 130)], 1.2)
+    css += kf
+    s.append(f'<circle r="4" fill="{RED_BRIGHT}" style="{beam}"/>')
     s.append(f'<rect x="364" y="14" width="196" height="114" rx="10" fill="{GOLD}"/>')
     s.append(f'<rect x="378" y="26" width="168" height="90" fill="{BG}"/>')
     s.append(f'<path class="ground" d="M378 106H546" stroke="{GOLD_DIM}" stroke-width="3" stroke-dasharray="8 6"/>')
@@ -437,7 +463,9 @@ def scene_autonomea():
         s.append(f'<rect x="{x - 24}" y="106" width="48" height="48" rx="10" fill="{BG}" stroke="{EDGE}" stroke-width="2.5"/>')
         s.append(f'<g transform="translate({x} 130)">{shapes[i].format(c=EDGE)}</g>')
         s.append(f'<g class="n{i + 1}">{bubbles.get(i + 1, "")}<g transform="translate({x} 130)"><rect x="-24" y="-24" width="48" height="48" rx="10" fill="none" stroke="{GOLD}" stroke-width="2.5"/>{shapes[i].format(c=GOLD)}</g></g>')
-    s.append(f'<circle r="5" fill="{GOLD}"><animateMotion dur="7s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;.08;.7;1" calcMode="linear" path="M134 130H436"/></circle>')
+    kf, order = glide("order", [(134, 130), (134, 130), (436, 130), (436, 130)], 7, at=[0, .08, .7, 1])
+    css += kf
+    s.append(f'<circle r="5" fill="{GOLD}" style="{order}"/>')
     s.append(f'<circle cx="508" cy="130" r="48" fill="{BG}" stroke="{CREAM}" stroke-width="3"/>')
     s.append(f'<circle cx="508" cy="130" r="30" fill="none" stroke="{EDGE}" stroke-width="3"/>')
     s.append(f'<path d="M446 100v60M440 100v16a6 6 0 0 0 12 0v-16M570 100c-8 6-8 26 0 30v30" fill="none" stroke="{MUTED}" stroke-width="3" stroke-linecap="round"/>')
@@ -518,7 +546,10 @@ def scene_ahyres():
              f'<rect x="-8" y="-6" width="16" height="12" rx="3" fill="{GOLD}"/><circle r="2.2" fill="{RED}"/>'
              f'<g class="rotor" fill="{CREAM}"><ellipse cx="-14" cy="-8" rx="9" ry="2.4"/><ellipse cx="14" cy="-8" rx="9" ry="2.4"/>'
              '<ellipse cx="-14" cy="8" rx="9" ry="2.4"/><ellipse cx="14" cy="8" rx="9" ry="2.4"/></g>'
-             f'<animateMotion dur="9s" repeatCount="indefinite" path="{route}"/></g>')
+             '</g>')
+    kf, flight = glide("flight", air + [air[0]], 9)
+    css += kf
+    drone = drone.replace("<g>", f'<g style="{flight}">', 1)
     s.append(drone)
     return css, "".join(s)
 
@@ -590,10 +621,14 @@ def scene_vives():
     commands = ["bulb", "fan", "water"]
     for k, name in enumerate(telemetry):
         x, y = devices[name]
-        s.append(f'<circle r="4.5" fill="{GOLD}"><animateMotion dur="1.8s" begin="{k * .45:.2f}s" repeatCount="indefinite" path="M{x} {y}L{hub[0]} {hub[1]}"/></circle>')
+        kf, style = glide(f"up{k}", [(x, y), hub], 1.8, delay=k * .45)
+        css += kf
+        s.append(f'<circle r="4.5" fill="{GOLD}" style="{style}"/>')
     for k, name in enumerate(commands):
         x, y = devices[name]
-        s.append(f'<circle r="4.5" fill="{RED_BRIGHT}"><animateMotion dur="1.8s" begin="{.9 + k * .6:.2f}s" repeatCount="indefinite" path="M{hub[0]} {hub[1]}L{x} {y}"/></circle>')
+        kf, style = glide(f"down{k}", [hub, (x, y)], 1.8, delay=.9 + k * .6)
+        css += kf
+        s.append(f'<circle r="4.5" fill="{RED_BRIGHT}" style="{style}"/>')
     s.append(f'<circle class="ping" cx="{hub[0]}" cy="{hub[1]}" r="40" fill="none" stroke="{GOLD}" stroke-width="2.4"/>')
     s.append(f'<circle class="ping ping2" cx="{hub[0]}" cy="{hub[1]}" r="40" fill="none" stroke="{GOLD}" stroke-width="2.4"/>')
     hx, hy = hub[0] - 38, hub[1] - 38
@@ -762,7 +797,7 @@ def kit() -> str:
 
 def write(path: Path, svg: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    svg = embed_fonts(svg)
+    svg = finish(svg)
     path.write_text(svg, encoding="utf-8")
     print(f"{path.relative_to(ROOT)}  {len(svg) / 1024:.0f} KiB")
 
