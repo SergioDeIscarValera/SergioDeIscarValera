@@ -42,6 +42,7 @@ from brand import (
     card_edge,
     esc,
     slab_title,
+    embed_fonts,
     svg_open,
 )
 
@@ -242,16 +243,16 @@ def human_bytes(n: int) -> tuple[str, str]:
     return f"{n:.0f}", "GB"
 
 
-def stars_field(w: int, h: int, count: int, seed: int, top: int = 0) -> str:
+def stars_field(w: int, h: int, count: int, seed: int, top: int = 0, phases: int = 4) -> str:
+    """Twinkling stars, in a few groups that share one animation each: one per star costs a frame budget."""
     rnd = random.Random(seed)
-    out = []
+    groups: list[list[str]] = [[] for _ in range(phases)]
     for i in range(count):
         x, y = rnd.uniform(16, w - 16), rnd.uniform(top, h - 16)
         r = rnd.choice((0.6, 0.8, 1.1))
-        delay = rnd.uniform(0, 4)
-        out.append(f'<circle class="twinkle" style="animation-delay:{delay:.1f}s" cx="{x:.0f}" cy="{y:.0f}" '
-                   f'r="{r}" fill="{CREAM}" opacity=".35"/>')
-    return "".join(out)
+        groups[i % phases].append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}"/>')
+    return "".join(f'<g class="twinkle" style="animation-delay:-{k * 4 / phases:.1f}s" fill="{CREAM}" opacity=".35">'
+                   f'{"".join(g)}</g>' for k, g in enumerate(groups))
 
 
 # 1. The skyline.
@@ -511,6 +512,11 @@ def draw_orbit(s: dict) -> str:
 .pct{{font:600 12px Mono,ui-monospace,monospace;fill:{MUTED}}}
 .twinkle{{animation:tw 4s ease-in-out infinite}}
 #corona{{transform-box:fill-box;transform-origin:center;animation:breathe 5s ease-in-out infinite}}
+.orb,.depth,[class*="lbl"]{{transform-origin:0 0;animation-timing-function:linear;animation-iteration-count:infinite}}
+.orb{{animation-name:orb}}.rev{{animation-name:rev}}.depth{{animation-name:depth}}
+@keyframes orb{{to{{transform:rotate(360deg)}}}}
+@keyframes rev{{to{{transform:rotate(-360deg)}}}}
+@keyframes depth{{0%,50%,100%{{transform:none;opacity:1}}25%{{transform:scale(1.18);opacity:1}}75%{{transform:scale(.72);opacity:.45}}}}
 @keyframes tw{{50%{{opacity:.05}}}}
 @keyframes breathe{{50%{{transform:scale(1.08);opacity:.7}}}}"""
     out = svg_open(
@@ -540,31 +546,31 @@ def draw_orbit(s: dict) -> str:
                 f'stroke="{EDGE}" stroke-width="1.5"/>')
     out += "\n"
 
+    # The planets ride CSS transforms, not SMIL: SMIL moves attributes and costs a layout per frame.
+    # A circle orbit squashed by `tilt` is the ellipse; the inner counter-rotation and the inverse
+    # squash keep each planet round and upright.
     periods = [26, 34, 43, 52, 61, 70]
     for i, ((name, share), r) in enumerate(zip(langs, radii)):
-        ry = r * tilt
         pr = 6 + 22 * math.sqrt(share)
         colour = SWATCHES[i % len(SWATCHES)]
         period = periods[i % len(periods)]
         phase = (i * 0.37 + (0.5 if i % 2 else 0)) % 1.0
-        path = f"M{cx + r} {cy}A{r} {ry:.1f} 0 1 1 {cx - r} {cy}A{r} {ry:.1f} 0 1 1 {cx + r} {cy}Z"
-        above, below = -pr - 9, pr + 19
-        begin = f"-{phase * period:.1f}s"
-        out += "<g><g>"
+        above, below = -pr * 1.18 - 9, pr * 1.18 + 19
+        timing = f"animation-duration:{period}s;animation-delay:-{phase * period:.1f}s"
+        out += (f'<g transform="translate({cx} {cy}) scale(1 {tilt})"><g class="orb" style="{timing}">'
+                f'<g transform="translate({r} 0)"><g class="orb rev" style="{timing}">'
+                f'<g transform="scale(1 {1 / tilt:.4f})"><g class="depth" style="{timing}">')
         out += f'<circle r="{pr + 5:.1f}" fill="{colour}" opacity=".14"/>'
         out += f'<circle r="{pr:.1f}" fill="{colour}"/>'
-        out += f'<circle cx="{-pr * .3:.1f}" cy="{-pr * .3:.1f}" r="{pr * .35:.1f}" fill="#fff" opacity=".18"/>'
+        out += f'<circle cx="{-pr * .3:.1f}" cy="{-pr * .3:.1f}" r="{pr * .35:.1f}" fill="#fff" opacity=".18"/></g>'
         # The label rides above the planet, and slips below it while it passes in front of the sun.
-        out += (f'<text class="name" y="{above:.1f}" text-anchor="middle">{esc(name)} <tspan class="pct">{share:.0%}</tspan>'
-                f'<animate attributeName="y" values="{above:.1f};{below:.1f};{below:.1f};{above:.1f};{above:.1f};{above:.1f}" '
-                f'keyTimes="0;.12;.38;.5;.75;1" dur="{period}s" begin="{begin}" repeatCount="indefinite"/></text>')
-        out += (f'<animateTransform attributeName="transform" type="scale" values="1;1.18;1;.72;1" '
-                f'keyTimes="0;.25;.5;.75;1" dur="{period}s" begin="{begin}" repeatCount="indefinite"/>')
-        out += (f'<animate attributeName="opacity" values="1;1;1;.45;1" keyTimes="0;.25;.5;.75;1" '
-                f'dur="{period}s" begin="{begin}" repeatCount="indefinite"/></g>')
-        out += (f'<animateMotion dur="{period}s" begin="{begin}" repeatCount="indefinite" '
-                f'path="{path}"/>')
-        out += "</g>\n"
+        # It stays out of the scaled group: text redrawn at a new scale every frame is what costs most.
+        out += (f'<text class="name lbl{i}" style="{timing}" y="{above:.1f}" text-anchor="middle">'
+                f'{esc(name)} <tspan class="pct">{share:.0%}</tspan></text>')
+        out += "</g></g></g></g></g>\n"
+        out = out.replace("</style>", f"@keyframes lbl{i}{{0%,50%,100%{{transform:none;opacity:1}}"
+                                      f"12%,38%{{transform:translateY({below - above:.1f}px)}}75%{{opacity:.45}}}}\n"
+                                      f".lbl{i}{{animation-name:lbl{i}}}\n</style>", 1)
     return out + card_edge(w, h)
 
 
@@ -595,6 +601,7 @@ def main() -> None:
     today = dt.date.today()
     for name, svg in (("skyline", draw_skyline(stats, today)), ("clock", draw_clock(stats)), ("orbit", draw_orbit(stats))):
         path = outdir / f"{name}.svg"
+        svg = embed_fonts(svg)
         path.write_text(svg, encoding="utf-8")
         print(f"wrote {path}  {len(svg) / 1024:.0f} KiB")
     print(json.dumps({
