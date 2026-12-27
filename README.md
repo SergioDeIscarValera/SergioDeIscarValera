@@ -19,21 +19,21 @@ I have been building software since 2017. I designed the architecture of a drone
 ## Projects
 
 <p align="center">
-<a href="https://github.com/SergioDeIscarValera/mr-wolf"><img src="assets/projects/mr-wolf.svg" width="49%" alt="Mr. Wolf: a self-hosted control room for coding agents, driven from any browser."></a>
-<a href="https://github.com/SergioDeIscarValera/3ds-remote-controller"><img src="assets/projects/rc3ds.svg" width="49%" alt="rc3ds: deploy, observe and test Nintendo 3DS homebrew on a real console, from a terminal or an AI agent."></a>
-<a href="https://www.linkedin.com/posts/sergio-de-iscar-valera_todav%C3%ADa-desarrollas-mvps-picando-l%C3%ADnea-activity-7371271210237714434-qH0Q"><img src="assets/projects/mvp-maker.svg" width="49%" alt="MVP Maker: a SaaS that builds a minimum viable product in about 4 hours instead of 20 to 30."></a>
-<a href="https://github.com/SergioDeIscarValera/Texture-Generator"><img src="assets/projects/texture-generator.svg" width="49%" alt="Texture Generator: a Blender add-on that paints a model from its UV map with AI image models."></a>
+<a href="https://github.com/SergioDeIscarValera/mr-wolf"><picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/loops/mr-wolf.avif" type="image/avif"><img src="assets/projects/mr-wolf.svg" width="49%" alt="Mr. Wolf: a self-hosted control room for coding agents, driven from any browser."></picture></a>
+<a href="https://github.com/SergioDeIscarValera/levare"><picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/loops/levare.avif" type="image/avif"><img src="assets/projects/levare.svg" width="49%" alt="Levare: music written in code, played by real instruments. A Claude Code skill and CLI that composes, mixes and masters."></picture></a>
+<a href="https://github.com/SergioDeIscarValera/3ds-remote-controller"><picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/loops/rc3ds.avif" type="image/avif"><img src="assets/projects/rc3ds.svg" width="49%" alt="rc3ds: deploy, observe and test Nintendo 3DS homebrew on a real console, from a terminal or an AI agent."></picture></a>
+<a href="https://www.linkedin.com/posts/sergio-de-iscar-valera_todav%C3%ADa-desarrollas-mvps-picando-l%C3%ADnea-activity-7371271210237714434-qH0Q"><picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/loops/mvp-maker.avif" type="image/avif"><img src="assets/projects/mvp-maker.svg" width="49%" alt="MVP Maker: a SaaS that builds a minimum viable product in about 4 hours instead of 20 to 30."></picture></a>
 </p>
 
 ## Experience
 
 <p align="center">
-<a href="https://ringr.ai"><img src="assets/career/ringr.svg" width="49%" alt="Ringr.ai: voice AI agents that handle phone calls for companies. Delivery engineer, April 2026 to now."></a>
-<a href="https://www.linkedin.com/company/autonomea"><img src="assets/career/autonomea.svg" width="49%" alt="Autonomea: AI automation for the restaurant trade. Lead developer and AI solutions architect, April to October 2025."></a>
-<a href="https://www.linkedin.com/in/sergio-de-iscar-valera/"><img src="assets/career/racks-academy.svg" width="49%" alt="Racks Academy and Universidad Rey Juan Carlos: specialist in artificial intelligence, 2024 to 2025."></a>
-<a href="https://ahyres.com"><img src="assets/career/ahyres.svg" width="49%" alt="Ahyres: drone fleet management on interactive 3D maps. Technical programmer, April 2024 to May 2025."></a>
-<a href="https://www.linkedin.com/company/seshatai"><img src="assets/career/seshatai.svg" width="49%" alt="SeshatAI: a SaaS that makes multimedia content with AI. Founder, June 2024 to February 2025."></a>
-<a href="https://github.com/SergioDeIscarValera/VirtualOrigen"><img src="assets/career/ies-luis-vives.svg" width="49%" alt="IES Luis Vives: vocational degrees in systems and networks, and in multiplatform application development, 2020 to 2024. Final project Virtual Origen."></a>
+<a href="https://ringr.ai"><picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/loops/ringr.avif" type="image/avif"><img src="assets/career/ringr.svg" width="49%" alt="Ringr.ai: voice AI agents that handle phone calls for companies. Delivery engineer, April 2026 to now."></picture></a>
+<a href="https://www.linkedin.com/company/autonomea"><picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/loops/autonomea.avif" type="image/avif"><img src="assets/career/autonomea.svg" width="49%" alt="Autonomea: AI automation for the restaurant trade. Lead developer and AI solutions architect, April to October 2025."></picture></a>
+<a href="https://www.linkedin.com/in/sergio-de-iscar-valera/"><picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/loops/racks-academy.avif" type="image/avif"><img src="assets/career/racks-academy.svg" width="49%" alt="Racks Academy and Universidad Rey Juan Carlos: specialist in artificial intelligence, 2024 to 2025."></picture></a>
+<a href="https://ahyres.com"><picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/loops/ahyres.avif" type="image/avif"><img src="assets/career/ahyres.svg" width="49%" alt="Ahyres: drone fleet management on interactive 3D maps. Technical programmer, April 2024 to May 2025."></picture></a>
+<a href="https://www.linkedin.com/company/seshatai"><picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/loops/seshatai.avif" type="image/avif"><img src="assets/career/seshatai.svg" width="49%" alt="SeshatAI: a SaaS that makes multimedia content with AI. Founder, June 2024 to February 2025."></picture></a>
+<a href="https://github.com/SergioDeIscarValera/VirtualOrigen"><picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/loops/ies-luis-vives.avif" type="image/avif"><img src="assets/career/ies-luis-vives.svg" width="49%" alt="IES Luis Vives: vocational degrees in systems and networks, and in multiplatform application development, 2020 to 2024. Final project Virtual Origen."></picture></a>
 </p>
 
 ## Stack
@@ -45,11 +45,11 @@ I have been building software since 2017. I designed the architecture of a drone
 <img src="https://raw.githubusercontent.com/SergioDeIscarValera/SergioDeIscarValera/output/skyline.svg" width="100%" alt="The last twelve months of contributions as a 3D skyline, with streaks, best day, releases and stars.">
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/SergioDeIscarValera/SergioDeIscarValera/output/clock.svg" width="49%" alt="Commits by hour of the day and day of the week, as a radar.">
-<img src="https://raw.githubusercontent.com/SergioDeIscarValera/SergioDeIscarValera/output/orbit.svg" width="49%" alt="Languages by bytes of code, as planets orbiting the total.">
+<picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="https://raw.githubusercontent.com/SergioDeIscarValera/SergioDeIscarValera/output/clock.avif" type="image/avif"><img src="https://raw.githubusercontent.com/SergioDeIscarValera/SergioDeIscarValera/output/clock.svg" width="49%" alt="Commits by hour of the day and day of the week, as a radar."></picture>
+<picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="https://raw.githubusercontent.com/SergioDeIscarValera/SergioDeIscarValera/output/orbit.avif" type="image/avif"><img src="https://raw.githubusercontent.com/SergioDeIscarValera/SergioDeIscarValera/output/orbit.svg" width="49%" alt="Languages by bytes of code, as planets orbiting the total."></picture>
 </p>
 
-<p align="center"><sub>Redrawn twice a day from the GitHub API by <a href=".github/workflows/main.yml">a workflow</a>. The cards above are SVG, drawn by <a href="tools/build_art.py">a script</a>.</sub></p>
+<p align="center"><sub>Redrawn twice a day from the GitHub API by <a href=".github/workflows/main.yml">a workflow</a>. The cards above are SVG, drawn by <a href="tools/build_art.py">a script</a>; phones play <a href="tools/render_loops.py">loops of them</a>.</sub></p>
 
 ---
 

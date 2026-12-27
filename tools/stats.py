@@ -243,7 +243,7 @@ def human_bytes(n: int) -> tuple[str, str]:
     return f"{n:.0f}", "GB"
 
 
-def stars_field(w: int, h: int, count: int, seed: int, top: int = 0, phases: int = 4) -> str:
+def stars_field(w: int, h: int, count: int, seed: int, period: float, top: int = 0, phases: int = 4) -> str:
     """Twinkling stars, in a few groups that share one animation each: one per star costs a frame budget."""
     rnd = random.Random(seed)
     groups: list[list[str]] = [[] for _ in range(phases)]
@@ -251,7 +251,7 @@ def stars_field(w: int, h: int, count: int, seed: int, top: int = 0, phases: int
         x, y = rnd.uniform(16, w - 16), rnd.uniform(top, h - 16)
         r = rnd.choice((0.6, 0.8, 1.1))
         groups[i % phases].append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}"/>')
-    return "".join(f'<g class="twinkle" style="animation-delay:-{k * 4 / phases:.1f}s" fill="{CREAM}" opacity=".35">'
+    return "".join(f'<g class="twinkle" style="animation-delay:-{k * period / phases:.1f}s" fill="{CREAM}" opacity=".35">'
                    f'{"".join(g)}</g>' for k, g in enumerate(groups))
 
 
@@ -401,9 +401,9 @@ def draw_clock(s: dict) -> str:
 .label{{font:600 11px Mono,ui-monospace,monospace;fill:{MUTED};letter-spacing:2px}}
 #sweep{{transform-box:view-box;transform-origin:{cx}px {cy}px;animation:spin 6s linear infinite}}
 .dot{{transform-box:fill-box;transform-origin:center;animation:pop .5s ease-out both}}
-#hot{{animation:glow 2.4s ease-in-out infinite}}
-.twinkle{{animation:tw 4s ease-in-out infinite}}
-#core{{animation:glow 1.6s ease-in-out infinite}}
+#hot{{animation:glow 2s ease-in-out infinite}}
+.twinkle{{animation:tw 6s ease-in-out infinite}}
+#core{{animation:glow 1.5s ease-in-out infinite}}
 @keyframes spin{{to{{transform:rotate(360deg)}}}}
 @keyframes pop{{from{{transform:scale(0)}}}}
 @keyframes glow{{50%{{opacity:.55}}}}
@@ -415,7 +415,7 @@ def draw_clock(s: dict) -> str:
         css, ("Slab", "Mono", "Sans"),
     )
     out += card_back(w, h)
-    out += stars_field(w, h, 40, 7, top=110)
+    out += stars_field(w, h, 40, 7, period=6, top=110)
     out += slab_title(40, 72, "WHEN I CODE", 40, shadow=4)
     out += '<text class="sub" x="42" y="100">COMMITS BY HOUR AND WEEKDAY · MADRID</text>\n'
 
@@ -537,7 +537,7 @@ def draw_orbit(s: dict) -> str:
         css, ("Slab", "Mono", "Sans"),
     )
     out += card_back(w, h)
-    out += stars_field(w, h, 70, 11, top=110)
+    out += stars_field(w, h, 70, 11, period=4, top=110)
     out += slab_title(40, 72, "WHAT I WRITE", 40, shadow=4)
     out += '<text class="sub" x="42" y="100">LANGUAGES BY BYTES OF CODE</text>\n'
     out += ('<defs><radialGradient id="glow"><stop offset="0" stop-color="#f1c32d" stop-opacity=".55"/>'
@@ -561,7 +561,7 @@ def draw_orbit(s: dict) -> str:
     # Each planet is two animations: its body and its label, each one keyframe list that walks the
     # ellipse. A running animation repaints the whole chart every frame, so fewer is lighter; and the
     # label never scales, since text redrawn at a new size each frame is what costs most.
-    periods = [26, 34, 43, 52, 61, 70]
+    periods = [20, 30, 30, 60, 60, 60]  # all back in place after a minute, where the phone loop closes
     stops = sorted({k / 32 for k in range(33)} | {.12, .38})
     keyframes = []
     for i, ((name, share), r) in enumerate(zip(langs, radii)):
