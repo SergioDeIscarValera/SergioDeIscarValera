@@ -5,6 +5,7 @@
 The hero, one card for each project, one card for each step of the career, and
 the kit. Each card is a header (mark, name, kicker, dates) over a small looping
 scene. Change the data below, run the script again and commit what it writes.
+Every period in a scene divides one short loop, so render_loops.py can close it without a jump.
 """
 
 from __future__ import annotations
@@ -69,12 +70,17 @@ MARKS = {
         'M10.4 13 15 14.3v1.5l-4.6 1.3zM21.6 13 17 14.3v1.5l4.6 1.3z'
         'M15.2 14h1.6a.5.5 0 0 1 .5.5v1.1a.5.5 0 0 1-.5.5h-1.6a.5.5 0 0 1-.5-.5v-1.1a.5.5 0 0 1 .5-.5z"/>'
     ),
-    "cube": (
-        f'<path fill="{GOLD}" d="M16 2.5 28.5 9.3 16 16.1 3.5 9.3z"/>'
-        f'<path fill="{RED}" d="M3.5 9.3 16 16.1v13.4L3.5 22.7z"/>'
-        f'<path fill="{GOLD_DIM}" d="M28.5 9.3 16 16.1v13.4l12.5-6.8z"/>'
-        f'<path fill="none" stroke="{BG}" stroke-width=".7" d="M20.2 13.8v13.4M24.4 11.6v13.4'
-        'M16 20.6l12.5-6.8M16 25.1l12.5-6.8"/>'
+    "metronome": (
+        f'<path fill="{GOLD}" d="M12.4 3h7.2a1.6 1.6 0 0 1 1.56 1.24L26.9 28.6A2 2 0 0 1 24.95 31H7.05A2 2 0 0 1 5.1 28.6'
+        'L10.84 4.24A1.6 1.6 0 0 1 12.4 3z"/>'
+        f'<path fill="{BG}" d="M12.7 5.4h6.6L22.9 20.4H9.1zM9.2 28.4h13.6v.9H9.2z"/>'
+        f'<g class="arm" transform="rotate(20 16 22)"><path stroke="{BG}" stroke-width="2.2" stroke-linecap="round" d="M16 20.4V1.6"/>'
+        f'<path stroke="{CREAM}" stroke-width="1.1" stroke-linecap="round" d="M16 20.4V1.6"/>'
+        f'<path fill="{CREAM}" stroke="{BG}" stroke-width=".55" d="M14 5h4l-.7 3.6h-2.6z"/></g>'
+        f'<path fill="{GOLD}" d="M9.1 20.4h13.8l.5 2.2H8.6z"/>'
+        f'<path fill="{RED}" d="M10.8 13.4 15.2 15.4l-.9 1.4-3.2-1.3zM21.2 13.4 16.8 15.4l.9 1.4 3.2-1.3z'
+        'M10.2 22.5 15 23.9v1.5l-4.8 1.4zM21.8 22.5 17 23.9v1.5l4.8 1.4z'
+        'M15.2 23.5h1.6a.5.5 0 0 1 .5.5v1.3a.5.5 0 0 1-.5.5h-1.6a.5.5 0 0 1-.5-.5V24a.5.5 0 0 1 .5-.5z"/>'
     ),
     "rocket": (
         f'<path fill="{GOLD}" d="M16 1.5c5 3.6 7 9 6.4 16.6l-2.4 4.4h-8l-2.4-4.4C9 10.5 11 5.1 16 1.5z"/>'
@@ -218,9 +224,9 @@ def scene_wolf():
 @keyframes b2{0%,16%{opacity:0;transform:translateY(6px)}20%,90%{opacity:1;transform:none}96%,100%{opacity:0}}
 @keyframes b3{0%,40%{opacity:0;transform:translateY(6px)}44%,90%{opacity:1;transform:none}96%,100%{opacity:0}}
 @keyframes b4{0%,56%{opacity:0;transform:translateY(6px)}60%,90%{opacity:1;transform:none}96%,100%{opacity:0}}
-.pulse{animation:pulse 1.4s ease-in-out infinite}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
 .wait{animation:wait 1s steps(1) infinite}
-.work{transform-box:fill-box;transform-origin:left;animation:work 3s ease-in-out infinite}
+.work{transform-box:fill-box;transform-origin:left;animation:work 4s ease-in-out infinite}
 .usage{transform-box:fill-box;transform-origin:left;animation:usage 8s ease-out infinite}
 .caret{animation:wait 1s steps(1) infinite}
 @keyframes pulse{50%{opacity:.3}}
@@ -323,7 +329,7 @@ def scene_mvp():
 .n3{animation:n3 7s infinite}.n4{animation:n4 7s infinite}.n5{animation:n5 7s infinite}
 .p1{animation:n1 7s infinite}.p2{animation:n2 7s infinite}.p3{animation:n3 7s infinite}
 .p4{animation:n4 7s infinite}.p5{animation:n5 7s infinite}
-.hand{transform-origin:520px 190px;animation:spin 1.2s linear infinite}
+.hand{transform-origin:520px 190px;animation:spin 1.4s linear infinite}
 .done{animation:n5 7s infinite}
 @keyframes trail{0%{stroke-dashoffset:480}75%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
 @keyframes n0{0%,2%{opacity:0}4%,92%{opacity:1}100%{opacity:0}}
@@ -362,50 +368,71 @@ def scene_mvp():
     return css, "".join(s)
 
 
-def scene_texture():
-    css = """
-.f{opacity:0}
-.f0{animation:f0 6s infinite}.f1{animation:f1 6s infinite}.f2{animation:f2 6s infinite}
-.f3{animation:f3 6s infinite}.f4{animation:f4 6s infinite}.f5{animation:f5 6s infinite}
-.flow{animation:flow .8s linear infinite}
-.tw{transform-box:fill-box;transform-origin:center;animation:tw 1.6s ease-in-out infinite}
-@keyframes f0{0%,8%{opacity:0}14%,88%{opacity:1}96%,100%{opacity:0}}
-@keyframes f1{0%,18%{opacity:0}24%,88%{opacity:1}96%,100%{opacity:0}}
-@keyframes f2{0%,28%{opacity:0}34%,88%{opacity:1}96%,100%{opacity:0}}
-@keyframes f3{0%,38%{opacity:0}44%,88%{opacity:1}96%,100%{opacity:0}}
-@keyframes f4{0%,48%{opacity:0}54%,88%{opacity:1}96%,100%{opacity:0}}
-@keyframes f5{0%,58%{opacity:0}64%,88%{opacity:1}96%,100%{opacity:0}}
-@keyframes flow{to{stroke-dashoffset:-16}}
-@keyframes tw{50%{transform:scale(.4) rotate(45deg);opacity:.4}}"""
-    s = ['<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
-         f'<rect width="3" height="8" fill="{BG}" opacity=".25"/></pattern></defs>']
-    cells = [(1, 0), (0, 1), (1, 1), (2, 1), (3, 1), (1, 2)]
-    island: dict[int, str] = {}
-    colours = [GOLD, RED, GOLD_DIM, AMBER, CREAM, GOLD]
-    size, ox, oy = 48, 30, 58
-    for i, (c, r) in enumerate(cells):
-        x, y = ox + c * size, oy + r * size
-        s.append(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" fill="{BG}" stroke="{EDGE}" stroke-width="2"/>')
-        island[i] = (f'<rect x="{x + 2}" y="{y + 2}" width="{size - 4}" height="{size - 4}" fill="{colours[i]}"/>'
-                     f'<rect x="{x + 2}" y="{y + 2}" width="{size - 4}" height="{size - 4}" fill="url(#hatch)"/>')
-        if i in (1, 3):
-            s.append(f'<g class="f f{i}">{island[i]}</g>')
-    s.append(f'<path class="flow" d="M238 130H318" stroke="{GOLD}" stroke-width="4" stroke-dasharray="8 8"/>')
-    s.append(f'<path d="M318 118l14 12-14 12z" fill="{GOLD}"/>')
-    cx, top = 450, 40
-    faces = {
-        "top": f"M{cx} {top}L{cx + 84} {top + 46}L{cx} {top + 92}L{cx - 84} {top + 46}z",
-        "left": f"M{cx - 84} {top + 46}L{cx} {top + 92}L{cx} {top + 192}L{cx - 84} {top + 146}z",
-        "right": f"M{cx + 84} {top + 46}L{cx} {top + 92}L{cx} {top + 192}L{cx + 84} {top + 146}z",
-    }
-    for d in faces.values():
-        s.append(f'<path d="{d}" fill="{PANEL}" stroke="{EDGE}" stroke-width="2"/>')
-    s.append(f'<g class="f f0">{island[0]}<path d="{faces["top"]}" fill="{GOLD}"/></g>')
-    s.append(f'<g class="f f2">{island[2]}<path d="{faces["left"]}" fill="{RED}"/></g>')
-    s.append(f'<g class="f f4">{island[4]}<path d="{faces["right"]}" fill="{GOLD_DIM}"/></g>')
-    s.append(f'<g class="f f5">{island[5]}<path d="{faces["left"]}" fill="url(#hatch)"/><path d="{faces["right"]}" fill="url(#hatch)"/></g>')
-    s.append(f'<path d="M{cx} {top + 92}V{top + 192}M{cx - 84} {top + 46}L{cx} {top + 92}L{cx + 84} {top + 46}" stroke="{BG}" stroke-width="2.4" fill="none"/>')
-    s.append(f'<path class="tw" d="M550 22c.8 6.6 3.4 9.2 10 10-6.6.8-9.2 3.4-10 10-.8-6.6-3.4-9.2-10-10 6.6-.8 9.2-3.4 10-10z" fill="{GOLD}"/>')
+# Five parts of a piece made with Levare, "Thirty Minutes Away": an icon on a 20 x 20 grid, and the
+# loudness of the part along the piece, one digit for each forty-eighth of it.
+
+SESSION = [
+    ("M18.4 1.6l-2.2-.4-6.4 6.6c-1.6-1-3.4-.6-4 .8-.4 1.2-1.4 1.4-2.6 1.8-2.6 1-2.8 4.2-.6 6.4s5.4 2 6.4-.6"
+     "c.4-1.2.6-2.2 1.8-2.6 1.4-.6 1.8-2.4.8-4l6.6-6.4z", "566677777666766788878778753330466049688899877850"),
+    ("M1 4h18v12H1zM5 4v7h2.4V4zM10 4v7h2.4V4zM15 4v7h2.4V4z", "000000000000000988887787750000467880998888803900"),
+    ("M0 9.6h11c3 0 5.2-1.8 6.4-4.8H19v12h-1.6c-1.2-3-3.4-4.8-6.4-4.8H0zM3.4 5h1.9v3.6H3.4zM6.6 5h1.9v3.6H6.6zM9.8 5h1.9v3.6H9.8z"
+     "M3.4 13h8.3v2.4H3.4z", "000000000000000565766000000000000000088998704700"),
+    ("M9.2 1h1.6v6c2.6 0 3.8 1.4 3.2 3.2-.4 1.2-.2 1.8.6 2.8 1.8 2.6.2 6-4.6 6s-6.4-3.4-4.6-6c.8-1 1-1.6.6-2.8"
+     "C5.4 8.4 6.6 7 9.2 7z", "006667777677776888878778750000447878889899988980"),
+    ("M10 4c5 0 8.6 1.2 8.6 3v7c0 1.8-3.6 3.2-8.6 3.2S1.4 15.8 1.4 14V7c0-1.8 3.6-3 8.6-3z"
+     "M10 5.6c-3.8 0-6.4.7-6.4 1.5S6.2 8.6 10 8.6s6.4-.7 6.4-1.5S13.8 5.6 10 5.6z",
+     "006676767767677779888877932222268777888889878000"),
+]
+
+
+def waveform(loudness: str, x: float, y: float, width: float) -> str:
+    step = width / len(loudness)
+    return "".join(f"M{x + (i + .5) * step:.1f} {y - 1 - int(level) * 1.3:.1f}v{2 + int(level) * 2.6:.1f}"
+                   for i, level in enumerate(loudness))
+
+
+def scene_levare():
+    lines = [[(RED, 26), (CREAM, 44)], [(MUTED, 18), (GOLD, 60)], [(MUTED, 18), (GOLD, 36), (GOLD_DIM, 24)],
+             [(MUTED, 18), (GOLD, 48)], [(RED, 32), (CREAM, 30)]]
+    wave_x, wave_w, top, pitch = 368, 204, 40, 36
+    css = f"""
+.reading{{animation:reading 8s steps({len(lines)}) infinite}}
+.beat .arm{{transform-origin:16px 22px;animation:swing 1.6s cubic-bezier(.45,0,.55,1) infinite}}
+.played{{animation:played 8s linear infinite}}
+.needle{{animation:needle 8s linear infinite}}
+.level{{transform-box:fill-box;transform-origin:left;animation:level .8s ease-in-out infinite alternate}}
+@keyframes reading{{to{{transform:translateY({len(lines) * 32}px)}}}}
+@keyframes swing{{0%,100%{{transform:rotate(20deg)}}50%{{transform:rotate(-20deg)}}}}
+@keyframes played{{from{{clip-path:inset(0 100% 0 0)}}to{{clip-path:inset(0 0 0 0)}}}}
+@keyframes needle{{to{{transform:translateX({wave_w}px)}}}}
+@keyframes level{{from{{transform:scaleX(.62)}}to{{transform:scaleX(.96)}}}}"""
+    s = [f'<rect x="18" y="26" width="140" height="208" rx="12" fill="{BG}" stroke="{MUTED}" stroke-width="3"/>',
+         f'<circle cx="34" cy="42" r="4" fill="{RED}"/><circle cx="48" cy="42" r="4" fill="{GOLD_DIM}"/><circle cx="62" cy="42" r="4" fill="{EDGE}"/>',
+         f'<rect class="reading" x="26" y="58" width="124" height="26" rx="6" fill="{EDGE}"/>']
+    for i, tokens in enumerate(lines):
+        x = 34
+        for colour, width in tokens:
+            s.append(f'<rect x="{x}" y="{67 + i * 32}" width="{width}" height="8" rx="4" fill="{colour}"/>')
+            x += width + 6
+
+    s.append(f'<path d="M164 130H322" stroke="{EDGE}" stroke-width="3" stroke-dasharray="6 6"/>')
+    for k, colour in enumerate((GOLD, RED_BRIGHT)):
+        keyframes, style = glide(f"note{k}", [(168, 134), (214, 118), (288, 142), (316, 130)], 4, delay=k * 2)
+        css += keyframes
+        s.append(f'<path d="M-1 0a4.5 3.5 0 1 1-2-3V-17l11 3v5l-9-2.4z" fill="{colour}" style="{style}"/>')
+    s.append(f'<g class="beat" transform="translate(180 50) scale(4.6)">{MARKS["metronome"]}</g>')
+
+    waves = []
+    for i, (icon, loudness) in enumerate(SESSION):
+        y = top + i * pitch
+        s.append(f'<path transform="translate(332 {y - 12}) scale(1.2)" d="{icon}" fill="{GOLD}" fill-rule="evenodd"/>')
+        waves.append(waveform(loudness, wave_x, y, wave_w))
+    stroke = f'd="{"".join(waves)}" fill="none" stroke-width="2.6" stroke-linecap="round"'
+    s.append(f'<path {stroke} stroke="{GOLD_DIM}" opacity=".45"/><path class="played" {stroke} stroke="{GOLD}"/>')
+    s.append(f'<path class="needle" d="M{wave_x} {top - 18}V{top + 4 * pitch + 18}" stroke="{RED_BRIGHT}" stroke-width="2.6"/>')
+    s.append(f'<rect x="{wave_x}" y="222" width="{wave_w}" height="8" rx="4" fill="{BG}"/>')
+    s.append(f'<rect class="level" x="{wave_x}" y="222" width="{wave_w}" height="8" rx="4" fill="{GOLD}"/>')
+    s.append(f'<rect x="{wave_x + wave_w * .9:.0f}" y="216" width="3" height="20" fill="{RED}"/>')
     return css, "".join(s)
 
 
@@ -413,10 +440,10 @@ def scene_ringr():
     import random
     rnd = random.Random(7)
     css = """
-.bar{transform-box:fill-box;transform-origin:center;animation:talk 1.1s ease-in-out infinite alternate}
-.ring{transform-box:fill-box;transform-origin:center;animation:ring 2.4s ease-out infinite}
-.ring2{animation-delay:1.2s}
-.dot{animation:dot 1.4s infinite}
+.bar{transform-box:fill-box;transform-origin:center;animation:talk 1s ease-in-out infinite alternate}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 2s ease-out infinite}
+.ring2{animation-delay:1s}
+.dot{animation:dot 1s infinite}
 @keyframes talk{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
 @keyframes ring{from{transform:scale(1);opacity:.9}to{transform:scale(2.3);opacity:0}}
 @keyframes dot{0%,100%{opacity:.2}50%{opacity:1}}"""
@@ -432,7 +459,7 @@ def scene_ringr():
         phases[(i * 4 + rnd.randint(0, 1)) % 6].append(
             f'<rect x="{x}" y="{130 - hgt / 2}" width="5" height="{hgt}" rx="2.5" fill="{colour}"/>')
     for k, bars in enumerate(phases):
-        s.append(f'<g class="bar" style="animation-delay:-{k * 1.1 / 6:.2f}s">{"".join(bars)}</g>')
+        s.append(f'<g class="bar" style="animation-delay:-{k / 6:.2f}s">{"".join(bars)}</g>')
     s.append(f'<circle class="ring" cx="510" cy="130" r="26" fill="none" stroke="{GOLD}" stroke-width="3"/>')
     s.append(f'<circle class="ring ring2" cx="510" cy="130" r="26" fill="none" stroke="{GOLD}" stroke-width="3"/>')
     s.append(f'<g transform="translate(486 106) scale(1.5)">{MARKS["bot"]}</g>')
@@ -509,7 +536,7 @@ def scene_racks():
 def scene_ahyres():
     css = """
 .rotor{animation:rotor .15s steps(2) infinite}
-.wp{animation:wp 1.6s ease-in-out infinite}
+.wp{animation:wp 1.5s ease-in-out infinite}
 .route{animation:route 1s linear infinite}
 @keyframes rotor{50%{opacity:.35}}
 @keyframes wp{50%{opacity:.35}}
@@ -557,7 +584,7 @@ def scene_ahyres():
 def scene_seshat():
     css = """
 .noise{animation:noise 9s infinite}.img{animation:img 9s infinite}
-.tw{transform-box:fill-box;transform-origin:center;animation:tw 1.6s ease-in-out infinite}
+.tw{transform-box:fill-box;transform-origin:center;animation:tw 1.5s ease-in-out infinite}
 @keyframes noise{0%{opacity:0}4%{opacity:1}14%{opacity:1}20%,100%{opacity:0}}
 @keyframes img{0%,14%{opacity:0}22%,90%{opacity:1}97%,100%{opacity:0}}
 @keyframes tw{50%{transform:scale(.4) rotate(45deg);opacity:.4}}"""
@@ -587,15 +614,15 @@ def scene_seshat():
 def scene_vives():
     hub = (296, 130)
     css = """
-.ping{transform-box:fill-box;transform-origin:center;animation:ping 2.4s ease-out infinite}
-.ping2{animation-delay:1.2s}
+.ping{transform-box:fill-box;transform-origin:center;animation:ping 2s ease-out infinite}
+.ping2{animation-delay:1s}
 .wifi{animation:wifi 1.2s steps(1) infinite}
-.lvl{transform-box:fill-box;transform-origin:bottom;animation:lvl 5s ease-in-out infinite}
-.merc{transform-box:fill-box;transform-origin:bottom;animation:merc 4s ease-in-out infinite alternate}
-.drip{animation:drip 1.6s ease-in infinite}
-.bulb{animation:bulb 4s steps(1) infinite}
-.fan{transform-origin:524px 130px;animation:spin .9s linear infinite}
-.sun{transform-box:fill-box;transform-origin:center;animation:spin 8s linear infinite}
+.lvl{transform-box:fill-box;transform-origin:bottom;animation:lvl 6s ease-in-out infinite}
+.merc{transform-box:fill-box;transform-origin:bottom;animation:merc 3s ease-in-out infinite alternate}
+.drip{animation:drip 1.5s ease-in infinite}
+.bulb{animation:bulb 3s steps(1) infinite}
+.fan{transform-origin:524px 130px;animation:spin 1s linear infinite}
+.sun{transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
 .led{animation:led .5s steps(1) infinite}
 @keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(2.6);opacity:0}}
 @keyframes wifi{0%{opacity:.25}50%{opacity:1}}
@@ -621,12 +648,12 @@ def scene_vives():
     commands = ["bulb", "fan", "water"]
     for k, name in enumerate(telemetry):
         x, y = devices[name]
-        kf, style = glide(f"up{k}", [(x, y), hub], 1.8, delay=k * .45)
+        kf, style = glide(f"up{k}", [(x, y), hub], 2, delay=k * .5)
         css += kf
         s.append(f'<circle r="4.5" fill="{GOLD}" style="{style}"/>')
     for k, name in enumerate(commands):
         x, y = devices[name]
-        kf, style = glide(f"down{k}", [hub, (x, y)], 1.8, delay=.9 + k * .6)
+        kf, style = glide(f"down{k}", [hub, (x, y)], 2, delay=1 + k * .6)
         css += kf
         s.append(f'<circle r="4.5" fill="{RED_BRIGHT}" style="{style}"/>')
     s.append(f'<circle class="ping" cx="{hub[0]}" cy="{hub[1]}" r="40" fill="none" stroke="{GOLD}" stroke-width="2.4"/>')
@@ -675,7 +702,7 @@ def scene_vives():
 
 
 SCENES = {
-    "wolf": scene_wolf, "3ds": scene_3ds, "mvp": scene_mvp, "texture": scene_texture,
+    "wolf": scene_wolf, "3ds": scene_3ds, "mvp": scene_mvp, "levare": scene_levare,
     "ringr": scene_ringr, "autonomea": scene_autonomea, "racks": scene_racks,
     "ahyres": scene_ahyres, "seshat": scene_seshat, "vives": scene_vives,
 }
@@ -685,12 +712,12 @@ SCENES = {
 PROJECTS = [
     dict(file="mr-wolf", name="MR. WOLF", mark="wolf", scene="wolf", kicker="SELF-HOSTED · CLAUDE CODE", status="ACTIVE", live=True,
          alt="Mr. Wolf: a self-hosted control room for coding agents, driven from any browser."),
+    dict(file="levare", name="LEVARE", mark="metronome", scene="levare", kicker="SKILL + CLI · MUSIC AS CODE", status="ACTIVE", live=True,
+         alt="Levare: music written in code, played by real instruments. A Claude Code skill and CLI that composes, mixes and masters."),
     dict(file="rc3ds", name="RC3DS", mark="3ds", scene="3ds", kicker="CLI + MCP · NINTENDO 3DS", status="ACTIVE", live=True,
          alt="rc3ds: deploy, observe and test Nintendo 3DS homebrew on a real console, from a terminal or an AI agent."),
     dict(file="mvp-maker", name="MVP MAKER", mark="rocket", scene="mvp", kicker="AI SAAS · 6 AUTOMATED PHASES", status="2025",
          alt="MVP Maker: a SaaS that builds a minimum viable product in about 4 hours instead of 20 to 30."),
-    dict(file="texture-generator", name="TEXTURE GEN", mark="cube", scene="texture", kicker="BLENDER ADD-ON · BUILT IN 24 H", status="2025",
-         alt="Texture Generator: a Blender add-on that paints a model from its UV map with AI image models."),
 ]
 
 CAREER = [

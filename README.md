@@ -20,9 +20,9 @@ I have been building software since 2017. I designed the architecture of a drone
 
 <p align="center">
 <a href="https://github.com/SergioDeIscarValera/mr-wolf"><img src="assets/projects/mr-wolf.svg" width="49%" alt="Mr. Wolf: a self-hosted control room for coding agents, driven from any browser."></a>
+<a href="https://github.com/SergioDeIscarValera/levare"><img src="assets/projects/levare.svg" width="49%" alt="Levare: music written in code, played by real instruments. A Claude Code skill and CLI that composes, mixes and masters."></a>
 <a href="https://github.com/SergioDeIscarValera/3ds-remote-controller"><img src="assets/projects/rc3ds.svg" width="49%" alt="rc3ds: deploy, observe and test Nintendo 3DS homebrew on a real console, from a terminal or an AI agent."></a>
 <a href="https://www.linkedin.com/posts/sergio-de-iscar-valera_todav%C3%ADa-desarrollas-mvps-picando-l%C3%ADnea-activity-7371271210237714434-qH0Q"><img src="assets/projects/mvp-maker.svg" width="49%" alt="MVP Maker: a SaaS that builds a minimum viable product in about 4 hours instead of 20 to 30."></a>
-<a href="https://github.com/SergioDeIscarValera/Texture-Generator"><img src="assets/projects/texture-generator.svg" width="49%" alt="Texture Generator: a Blender add-on that paints a model from its UV map with AI image models."></a>
 </p>
 
 ## Experience
