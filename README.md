@@ -20,9 +20,9 @@ I have been building software since 2017. I designed the architecture of a drone
 
 <p align="center">
 <a href="https://github.com/SergioDeIscarValera/mr-wolf"><picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/loops/mr-wolf.avif" type="image/avif"><img src="assets/projects/mr-wolf.svg" width="49%" alt="Mr. Wolf: a self-hosted control room for coding agents, driven from any browser."></picture></a>
+<a href="https://github.com/SergioDeIscarValera/juan-nano"><picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/loops/juan-nano.avif" type="image/avif"><img src="assets/projects/juan-nano.svg" width="49%" alt="juan-nano: a 0.6B decision model in English and Spanish. It answers yes, no, a letter or a question mark, and how sure it is, on a laptop CPU."></picture></a>
 <a href="https://github.com/SergioDeIscarValera/levare"><picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/loops/levare.avif" type="image/avif"><img src="assets/projects/levare.svg" width="49%" alt="Levare: music written in code, played by real instruments. A Claude Code skill and CLI that composes, mixes and masters."></picture></a>
 <a href="https://github.com/SergioDeIscarValera/3ds-remote-controller"><picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/loops/rc3ds.avif" type="image/avif"><img src="assets/projects/rc3ds.svg" width="49%" alt="rc3ds: deploy, observe and test Nintendo 3DS homebrew on a real console, from a terminal or an AI agent."></picture></a>
-<a href="https://www.linkedin.com/posts/sergio-de-iscar-valera_todav%C3%ADa-desarrollas-mvps-picando-l%C3%ADnea-activity-7371271210237714434-qH0Q"><picture><source media="(max-width: 767px) and (prefers-reduced-motion: no-preference)" srcset="assets/loops/mvp-maker.avif" type="image/avif"><img src="assets/projects/mvp-maker.svg" width="49%" alt="MVP Maker: a SaaS that builds a minimum viable product in about 4 hours instead of 20 to 30."></picture></a>
 </p>
 
 ## Experience

@@ -45,6 +45,46 @@ BOW = (
     'M15.2 26.6h1.6a.6.6 0 0 1 .6.6v1.8a.6.6 0 0 1-.6.6h-1.6a.6.6 0 0 1-.6-.6v-1.8a.6.6 0 0 1 .6-.6z"/>'
 )
 
+# The foal of juan-nano: its head is the mark, and the whole of it stands on the balcony of the scene.
+
+FOAL_HEAD = (
+    f'<path fill="{GOLD}" class="ear" d="M20.15 6.6L19.75 3.9L20.5 3.5L21.55 5.35L21.1 5.65ZM21.75 5.45L21.9 3.3L22.7 2.7L23.6 4.4L23.45 5.55Z"/>'
+    f'<path fill="{GOLD}" d="M19.45 7.2L17.92 6.35L18.27 8.48L17.13 7.8L17.55 9.96L16.33 9.25L16.82 11.45L15.53 10.71L16.55 13.15Z"/>'
+    f'<path fill="{GOLD}" stroke="{BG}" stroke-width=".36" d="M22.1 6.1L23.3 5.95L24.55 7.05L25.35 8.3L25.1 9.2L24.2 8.5L23.7 9.1L22.6 8Z"/>'
+    f'<path class="eye" fill="{RED}" d="M22.6 9.7L24.9 10.9L24.35 11.75L22.8 11.1Z"/>'
+    f'<path fill="{BG}" d="M26.7 12.1L27.4 12.35L26.95 12.95Z"/>'
+)
+FOAL_BOW = (
+    f'<g transform="translate(21.3 15.1) rotate(-8)" fill="{RED}" stroke="{BG}">'
+    '<path stroke-width=".7" stroke-linejoin="round" paint-order="stroke" d="M-2.6 -1.45L-0.3 -0.5L-0.3 0.5L-2.6 1.45ZM2.6 -1.45L0.3 -0.5L0.3 0.5L2.6 1.45Z"/>'
+    '<rect x="-.72" y="-.72" width="1.44" height="1.44" rx=".28" stroke-width=".3"/></g>'
+)
+FOAL_ON_BALCONY = (
+    f'<path fill="{GOLD}" class="tail" d="M7.1 15.1L5.6 13.3L3.6 13.1L2.4 14.6L1.3 15.1L2.7 15.7L2.5 16.9L4 16.2L4.8 15.3L6.4 16.9Z"/>'
+    f'<path fill="{GOLD}" d="M6.9 15.9L8.6 14.2L11 13.9L15.2 14.5L17.3 13.2L18.7 10.2L20 7.4L21.3 6.2L23.1 6.1L24.5 7.2L26 9.5'
+    'L27.9 11.6L28.3 12.9L27.7 14L26.4 14.3L24.9 13.5L23.6 13.6L22.7 14.4L22.9 16.6L22.1 18.9L19.4 20.3'
+    'L12.5 19.7L8.5 19.2L6.9 17.8ZM6.75 17.4L10.85 17.4L9.55 20.4L8.45 22.4L8.83 26.3L7.65 26.3L7.1 22.3'
+    'L7.3 20.8ZM7.53 26.65L8.87 26.65L9.35 28.1L7.3 28.1ZM9.85 17.4L13.95 17.4L12.65 20.4L11.55 22.4'
+    'L11.93 26.3L10.75 26.3L10.2 22.3L10.4 20.8ZM10.63 26.65L11.97 26.65L12.45 28.1L10.4 28.1ZM16.15 17.4'
+    'L19.05 17.4L18.33 22.2L18.1 26.3L17 26.3L16.83 22.2ZM16.83 26.65L18.17 26.65L18.65 28.1L16.6 28.1Z'
+    'M19.25 17.4L22.15 17.4L21.43 22.2L21.2 26.3L20.1 26.3L19.93 22.2ZM19.93 26.65L21.27 26.65L21.75 28.1'
+    'L19.7 28.1Z"/>'
+    + FOAL_HEAD +
+    f'<path fill="{BG}" d="M2.8 16.76H29.2V18.24H2.8ZM6.19 17.1h1.02V28.1h-1.02ZM9.29 17.1h1.02V28.1h-1.02ZM9.8 18.93L10.82 20.1'
+    'L9.8 21.27L8.78 20.1ZM9.8 20.53L10.82 21.7L9.8 22.87L8.78 21.7ZM12.39 17.1h1.02V28.1h-1.02ZM15.49 17.1'
+    'h1.02V28.1h-1.02ZM16 18.93L17.02 20.1L16 21.27L14.98 20.1ZM16 20.53L17.02 21.7L16 22.87L14.98 21.7Z'
+    'M18.59 17.1h1.02V28.1h-1.02ZM21.69 17.1h1.02V28.1h-1.02ZM22.2 18.93L23.22 20.1L22.2 21.27L21.18 20.1Z'
+    'M22.2 20.53L23.22 21.7L22.2 22.87L21.18 21.7ZM24.79 17.1h1.02V28.1h-1.02Z"/>'
+    f'<path fill="{CREAM}" d="M6.53 17.1h0.34V28.1h-0.34ZM9.63 17.1h0.34V28.1h-0.34ZM9.8 19.38L10.38 20.1L9.8 20.82L9.22 20.1Z'
+    'M9.8 20.98L10.38 21.7L9.8 22.42L9.22 21.7ZM12.73 17.1h0.34V28.1h-0.34ZM15.83 17.1h0.34V28.1h-0.34Z'
+    'M16 19.38L16.58 20.1L16 20.82L15.42 20.1ZM16 20.98L16.58 21.7L16 22.42L15.42 21.7ZM18.93 17.1h0.34V28.1'
+    'h-0.34ZM22.03 17.1h0.34V28.1h-0.34ZM22.2 19.38L22.78 20.1L22.2 20.82L21.62 20.1ZM22.2 20.98L22.78 21.7'
+    'L22.2 22.42L21.62 21.7ZM25.13 17.1h0.34V28.1h-0.34ZM3.3 17.1h.75V28.1h-.75ZM27.95 17.1h.75V28.1h-.75Z"/>'
+    f'<rect x="2.8" y="17.1" width="26.4" height=".8" rx=".4" fill="{CREAM}"/>'
+    f'<rect x="2.2" y="28.1" width="27.6" height="1" fill="{CREAM}"/>'
+    + FOAL_BOW
+)
+
 MARKS = {
     "hen": (
         f'<path fill="{RED}" d="M8.6 9.4 8 3.8l2.8 1.6L12.2.8l2.6 3.4L18 2l-.2 4.8 2.6.8-2 2.2z"/>'
@@ -82,10 +122,11 @@ MARKS = {
         'M10.2 22.5 15 23.9v1.5l-4.8 1.4zM21.8 22.5 17 23.9v1.5l4.8 1.4z'
         'M15.2 23.5h1.6a.5.5 0 0 1 .5.5v1.3a.5.5 0 0 1-.5.5h-1.6a.5.5 0 0 1-.5-.5V24a.5.5 0 0 1 .5-.5z"/>'
     ),
-    "rocket": (
-        f'<path fill="{GOLD}" d="M16 1.5c5 3.6 7 9 6.4 16.6l-2.4 4.4h-8l-2.4-4.4C9 10.5 11 5.1 16 1.5z"/>'
-        f'<path fill="{RED}" d="M9.6 15.6 5 21.4l1 4.6 5.4-4zM22.4 15.6 27 21.4l-1 4.6-5.4-4zM13.4 23.6h5.2l-1 5.4L16 31l-1.6-2z"/>'
-        f'<circle cx="16" cy="11" r="2.8" fill="{BG}"/>'
+    "foal": (
+        '<g transform="translate(-27.5 -3.5) scale(2)">'
+        f'<path fill="{GOLD}" d="M17 13.9L17.3 13.2L18.7 10.2L20 7.4L21.3 6.2L23.1 6.1L24.5 7.2L26 9.5L27.9 11.6L28.3 12.9L27.7 14'
+        'L26.4 14.3L24.9 13.5L23.6 13.6L22.7 14.4L22.8 15.6L21.2 17.2Z"/>'
+        + FOAL_HEAD + FOAL_BOW + '</g>'
     ),
     "phone": (
         f'<path fill="{GOLD}" d="M7.4 3.6h4.4l2.2 6.2-3 2.2c1.6 3.6 4.4 6.4 8 8l2.2-3 6.2 2.2v4.4'
@@ -322,49 +363,67 @@ def scene_3ds():
     return css, "".join(s)
 
 
-def scene_mvp():
-    css = """
-.trail{stroke-dasharray:480;animation:trail 7s linear infinite}
-.n0{animation:n0 7s infinite}.n1{animation:n1 7s infinite}.n2{animation:n2 7s infinite}
-.n3{animation:n3 7s infinite}.n4{animation:n4 7s infinite}.n5{animation:n5 7s infinite}
-.p1{animation:n1 7s infinite}.p2{animation:n2 7s infinite}.p3{animation:n3 7s infinite}
-.p4{animation:n4 7s infinite}.p5{animation:n5 7s infinite}
-.hand{transform-origin:520px 190px;animation:spin 1.4s linear infinite}
-.done{animation:n5 7s infinite}
-@keyframes trail{0%{stroke-dashoffset:480}75%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
-@keyframes n0{0%,2%{opacity:0}4%,92%{opacity:1}100%{opacity:0}}
-@keyframes n1{0%,16%{opacity:0}18%,92%{opacity:1}100%{opacity:0}}
-@keyframes n2{0%,30%{opacity:0}32%,92%{opacity:1}100%{opacity:0}}
-@keyframes n3{0%,44%{opacity:0}46%,92%{opacity:1}100%{opacity:0}}
-@keyframes n4{0%,58%{opacity:0}60%,92%{opacity:1}100%{opacity:0}}
-@keyframes n5{0%,72%{opacity:0}74%,92%{opacity:1}100%{opacity:0}}
-@keyframes spin{to{transform:rotate(360deg)}}"""
-    s = []
-    nodes: dict[int, str] = {}
-    s.append(f'<path d="M56 54H536" stroke="{EDGE}" stroke-width="4"/>')
-    s.append(f'<path class="trail" d="M56 54H536" stroke="{GOLD}" stroke-width="4"/>')
-    for i in range(6):
-        x = 56 + i * 96
-        s.append(f'<circle cx="{x}" cy="54" r="18" fill="{BG}" stroke="{EDGE}" stroke-width="3"/>')
-        lit = f'<circle cx="{x}" cy="54" r="18" fill="{GOLD}"/><circle cx="{x}" cy="54" r="6" fill="{BG}"/>'
-        if i == 0:
-            s.append(f'<g class="n0">{lit}</g>')
-        else:
-            nodes[i] = lit
-    s.append(f'<rect x="112" y="98" width="356" height="148" rx="10" fill="{BG}" stroke="{MUTED}" stroke-width="2.5"/>')
-    s.append(f'<circle cx="128" cy="112" r="4" fill="{RED}"/><circle cx="142" cy="112" r="4" fill="{GOLD_DIM}"/><circle cx="156" cy="112" r="4" fill="{EDGE}"/>')
-    s.append(f'<path d="M112 124H468" stroke="{EDGE}" stroke-width="2"/>')
-    s.append(f'<g class="p1">{nodes[1]}<rect x="126" y="134" width="328" height="12" rx="4" fill="{EDGE}"/></g>')
-    s.append(f'<g class="p2">{nodes[2]}<rect x="126" y="154" width="200" height="44" rx="6" fill="{GOLD}"/></g>')
-    s.append(f'<g class="p3">{nodes[3]}<rect x="336" y="154" width="118" height="44" rx="6" fill="{EDGE}"/></g>')
-    s.append(f'<g class="p4">{nodes[4]}<rect x="126" y="206" width="102" height="28" rx="6" fill="{PANEL}" stroke="{EDGE}" stroke-width="2"/>'
-             f'<rect x="239" y="206" width="102" height="28" rx="6" fill="{PANEL}" stroke="{EDGE}" stroke-width="2"/>'
-             f'<rect x="352" y="206" width="102" height="28" rx="6" fill="{PANEL}" stroke="{EDGE}" stroke-width="2"/></g>')
-    p5 = f'{nodes[5]}<rect x="138" y="180" width="54" height="10" rx="4" fill="{RED}"/>'
-    s.append(f'<circle cx="520" cy="190" r="30" fill="{BG}" stroke="{CREAM}" stroke-width="3"/>')
-    s.append(f'<path class="hand" d="M520 190V168" stroke="{GOLD}" stroke-width="3.4" stroke-linecap="round"/>')
-    s.append(f'<circle cx="520" cy="190" r="3" fill="{GOLD}"/>')
-    s.append(f'<g class="p5">{p5}<path d="M500 236l6 6 12-12" fill="none" stroke="{GOLD}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>')
+# Three questions about "Juan is a horse. He lives on a balcony.", and how sure juan-nano really is of
+# each option, in the order of OPTIONS.
+
+OPTIONS = ["YES", "NO", "?"]
+EXAM = [
+    (("Is there a horse", "on the balcony?"), (79.1, 4.1, 16.7)),
+    (("Does Juan live", "in a stable?"), (2.7, 82.5, 14.8)),
+    (("Is Juan", "brown?"), (1.2, 12.1, 86.7)),
+]
+
+
+def scene_juan():
+    turn = 4
+    loop = turn * len(EXAM)
+    left, track_x, track_w, top, pitch = 250, 322, 176, 122, 43
+    css = f"""
+.ask{{font:600 23px Mono,ui-monospace,monospace;fill:{CREAM}}}
+.option{{font:700 20px Mono,ui-monospace,monospace;fill:{MUTED};text-anchor:middle}}
+.share{{font:600 17px Mono,ui-monospace,monospace;fill:{MUTED};text-anchor:end}}
+.won{{fill:{BG}}}.sure{{fill:{CREAM}}}
+.q{{opacity:0}}.q0{{opacity:1}}
+.text{{animation:text {loop}s infinite}}
+.bars{{transform-box:fill-box;transform-origin:left;animation:bars {loop}s infinite}}
+.verdict{{animation:verdict {loop}s infinite}}
+.juan .eye{{animation:glint {turn}s infinite}}
+.juan .tail{{transform-box:fill-box;transform-origin:100% 40%;animation:flick {turn}s ease-in-out infinite}}
+.juan .ear{{transform-box:fill-box;transform-origin:50% 100%;animation:twitch {loop / 2:g}s infinite}}
+.thought{{animation:thought {turn}s ease-in infinite}}
+@keyframes text{{0%{{opacity:0}}2%,32%{{opacity:1}}33.3%,100%{{opacity:0}}}}
+@keyframes bars{{0%,11%{{opacity:1;transform:scaleX(0)}}16%,32%{{opacity:1;transform:none}}33.3%,100%{{opacity:0;transform:none}}}}
+@keyframes verdict{{0%,15%{{opacity:0}}16.5%,32%{{opacity:1}}33.3%,100%{{opacity:0}}}}
+@keyframes glint{{0%,24%,46%,100%{{fill:{RED}}}28%,40%{{fill:{CREAM}}}}}
+@keyframes flick{{0%,40%,100%{{transform:none}}15%{{transform:rotate(9deg)}}28%{{transform:rotate(-6deg)}}}}
+@keyframes twitch{{0%,6%,12%,100%{{transform:none}}3%,9%{{transform:rotate(-10deg)}}}}
+@keyframes thought{{0%,8%{{opacity:0;transform:translate(244px,63px)}}11%{{opacity:1}}25%{{opacity:1;transform:translate(182px,97px)}}27%,100%{{opacity:0;transform:translate(182px,97px)}}}}"""
+    s = [f'<g class="juan" transform="translate(8 22) scale(7.1)">{FOAL_ON_BALCONY}</g>',
+         f'<rect x="{left}" y="22" width="322" height="82" rx="10" fill="{BG}" stroke="{EDGE}" stroke-width="2"/>',
+         f'<circle class="thought" r="5" fill="{GOLD}" opacity="0"/>']
+    rows = [top + i * pitch for i in range(len(OPTIONS))]
+    for y in rows:
+        s.append(f'<rect x="{left}" y="{y}" width="58" height="32" rx="16" fill="none" stroke="{EDGE}" stroke-width="2.5"/>')
+    for y in rows:
+        s.append(f'<rect x="{track_x}" y="{y + 10}" width="{track_w}" height="12" rx="4" fill="{EDGE}"/>')
+    for y, option in zip(rows, OPTIONS):
+        s.append(f'<text class="option" x="{left + 29}" y="{y + 23}">{option}</text>')
+
+    for n, (question, shares) in enumerate(EXAM):
+        phase = f'style="animation-delay:{n * turn - loop if n else 0}s"'
+        won = shares.index(max(shares))
+        s.append(f'<g class="q q{n} text" {phase}><path d="M266 42l7 7-7 7" fill="none" stroke="{RED}" stroke-width="3.4"/>')
+        s += [f'<text class="ask" x="286" y="{57 + i * 29}">{esc(line)}</text>' for i, line in enumerate(question)]
+        s.append(f'</g><g class="q q{n} bars" {phase}>')
+        for i, (y, share) in enumerate(zip(rows, shares)):
+            s.append(f'<rect x="{track_x}" y="{y + 10}" width="{track_w * share / 100:.1f}" height="12" rx="4" '
+                     f'fill="{GOLD if i == won else GOLD_DIM}"/>')
+        s.append(f'</g><g class="q q{n} verdict" {phase}>')
+        s.append(f'<rect x="{left}" y="{rows[won]}" width="58" height="32" rx="16" fill="{GOLD}"/>'
+                 f'<text class="option won" x="{left + 29}" y="{rows[won] + 23}">{OPTIONS[won]}</text>')
+        s += [f'<text class="share{" sure" if i == won else ""}" x="572" y="{y + 22}">{share}%</text>'
+              for i, (y, share) in enumerate(zip(rows, shares))]
+        s.append("</g>")
     return css, "".join(s)
 
 
@@ -702,7 +761,7 @@ def scene_vives():
 
 
 SCENES = {
-    "wolf": scene_wolf, "3ds": scene_3ds, "mvp": scene_mvp, "levare": scene_levare,
+    "wolf": scene_wolf, "3ds": scene_3ds, "juan": scene_juan, "levare": scene_levare,
     "ringr": scene_ringr, "autonomea": scene_autonomea, "racks": scene_racks,
     "ahyres": scene_ahyres, "seshat": scene_seshat, "vives": scene_vives,
 }
@@ -712,12 +771,12 @@ SCENES = {
 PROJECTS = [
     dict(file="mr-wolf", name="MR. WOLF", mark="wolf", scene="wolf", kicker="SELF-HOSTED · CLAUDE CODE", status="ACTIVE", live=True,
          alt="Mr. Wolf: a self-hosted control room for coding agents, driven from any browser."),
+    dict(file="juan-nano", name="JUAN-NANO", mark="foal", scene="juan", kicker="DECISION MODEL · 0.6B ON A CPU", status="ACTIVE", live=True,
+         alt="juan-nano: a 0.6B decision model in English and Spanish. It answers yes, no, a letter or a question mark, and how sure it is, on a laptop CPU."),
     dict(file="levare", name="LEVARE", mark="metronome", scene="levare", kicker="SKILL + CLI · MUSIC AS CODE", status="ACTIVE", live=True,
          alt="Levare: music written in code, played by real instruments. A Claude Code skill and CLI that composes, mixes and masters."),
     dict(file="rc3ds", name="RC3DS", mark="3ds", scene="3ds", kicker="CLI + MCP · NINTENDO 3DS", status="ACTIVE", live=True,
          alt="rc3ds: deploy, observe and test Nintendo 3DS homebrew on a real console, from a terminal or an AI agent."),
-    dict(file="mvp-maker", name="MVP MAKER", mark="rocket", scene="mvp", kicker="AI SAAS · 6 AUTOMATED PHASES", status="2025",
-         alt="MVP Maker: a SaaS that builds a minimum viable product in about 4 hours instead of 20 to 30."),
 ]
 
 CAREER = [
